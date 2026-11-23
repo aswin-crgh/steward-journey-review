@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to review a journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a field manual. A left rail of numbered stages, each stage a section; checklists as two-column tables; quotes from the reviewer kept in their own voice. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#1d2421; --muted:#5d6863; --line:#dde3df;
+  --accent:#0f6b5c; --accent-soft:#e2f0ec; --flag:#b4401f; --flag-soft:#fbe9e2; --near:#946200; --near-soft:#fbf1d9;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131917; --panel:#1b2320; --ink:#e4ebe7; --muted:#9aa8a2; --line:#2c3833;
+  --accent:#5cc4ae; --accent-soft:#1d3a33; --flag:#f08a68; --flag-soft:#3a231b; --near:#e3b450; --near-soft:#3a3019; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131917; --panel:#1b2320; --ink:#e4ebe7; --muted:#9aa8a2; --line:#2c3833;
+  --accent:#5cc4ae; --accent-soft:#1d3a33; --flag:#f08a68; --flag-soft:#3a231b; --near:#e3b450; --near-soft:#3a3019; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+nav{position:sticky;top:24px;align-self:start;font-size:14px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+nav li a{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:5px 8px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav li a:hover{background:var(--accent-soft);color:var(--ink)}
+nav li a span{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
+main{min-width:0;display:grid;gap:28px}
+header h1{font:700 clamp(34px,5vw,52px)/1.05 var(--display);margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+header p{max-width:68ch;color:var(--muted);margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px 26px;scroll-margin-top:20px}
+section>h2{font:700 26px/1.2 var(--display);margin:0 0 4px;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+section>h2 .n{font:600 14px var(--mono);color:var(--accent)}
+section>.lede{color:var(--muted);margin:0 0 16px;max-width:70ch}
+h3{font:700 18px/1.3 var(--display);margin:22px 0 8px}
+p{max-width:72ch}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0;max-width:76ch}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td:first-child{font-weight:600;width:28%}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:6px}
+.step{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.step b{font-family:var(--display);font-size:17px}
+.step .k{font:600 12px var(--mono);color:var(--accent)}
+.step small{color:var(--muted);font-size:13.5px;line-height:1.45}
+.tells{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tell{border-left:4px solid var(--flag);background:var(--flag-soft);border-radius:0 8px 8px 0;padding:12px 14px}
+.tell.n{border-color:var(--near);background:var(--near-soft)}
+.tell b{display:block;margin-bottom:3px}
+.tell span{font-size:14px;color:var(--muted)}
+.tell em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink);opacity:.75}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-style:italic;max-width:72ch}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.say{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.say .q{font-weight:600}
+.say .w{font-size:13.5px;color:var(--muted);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:5px;border:1px solid var(--line)}
+.chip.flag{background:var(--flag-soft);border-color:transparent;color:var(--flag);font-weight:700}
+.chip.near{background:var(--near-soft);border-color:transparent;color:var(--near);font-weight:700}
+.cycle{display:grid;gap:10px}
+.cyc{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.cyc:last-child{border:0}
+.cyc b{font-family:var(--display)}
+.cyc .when{font:600 12px var(--mono);color:var(--muted)}
+.foot{color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.shell{grid-template-columns:1fr}nav{position:static}.two{grid-template-columns:1fr}.cyc{grid-template-columns:1fr}}
+@media (max-width:420px){.shell{padding:24px 16px 60px}section{padding:18px 16px}}
+.chip-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--accent);color:var(--panel);text-decoration:none}
+.chip-link:hover{filter:brightness(1.08)}
+.prompt-box{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.prompt-box pre{margin:0;padding:18px 18px 18px;white-space:pre-wrap;font:13.5px/1.55 var(--mono);color:var(--ink);max-height:none}
+.copy{position:absolute;top:10px;right:10px;font:700 13px var(--body);padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer}
+.copy:hover{background:var(--accent-soft)}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Sections"><ol>
+<li><a href="#run"><span>01</span>The run at a glance</a></li>
+<li><a href="#time"><span>01b</span>How long it takes</a></li>
+<li><a href="#reseat"><span>02</span>Re-seat and facts</a></li>
+<li><a href="#walks"><span>03</span>The walks</a></li>
+<li><a href="#child"><span>04</span>Child pass: what jumps out</a></li>
+<li><a href="#cadence"><span>05</span>Cadence pass</a></li>
+<li><a href="#tropes"><span>06</span>Trope pass</a></li>
+<li><a href="#config"><span>07</span>Config pass: what jumps out</a></li>
+<li><a href="#filter"><span>08</span>The filter</a></li>
+<li><a href="#lines"><span>09</span>Lines that work</a></li>
+<li><a href="#cards"><span>10</span>Cards and the page</a></li>
+<li><a href="#comments"><span>11</span>The comment loop</a></li>
+<li><a href="#traps"><span>12</span>Traps in the mechanics</a></li>
+<li><a href="#cycles"><span>13</span>How the method grew</a></li>
+<li><a href="#prompt"><span>14</span>The seat prompt</a></li>
+<li><a href="#kit"><span>15</span>What is in this kit</a></li>
+</ol></nav>
+<main>
+<header>
+<h1>How to review a journey</h1>
+<p>A field manual for walking a published journey as the child meets it, then reading it against the relay's law, its tropes and its config, and handing the owner a page they can act on.</p>
+<p>Distilled from four reviews and 56 of Aswin's comments and asks: G05C02ST4J1 (Divyanshu), G04C05ST1J1 (Kapil), G04C05ST1J4 (Krishna) and G04C05ST1J3 (Animesh), 4 to 6 November 2026. The law moves, so every rule id here is a pointer: read it fresh before you cite it.</p>
+<div class="meta"><a class="chip-link" href="#prompt">Seat prompt, ready to copy</a><a class="chip-link" href="#kit">What is in this kit</a><span class="pill">4 reviews</span><span class="pill">56 reviewer comments</span><span class="pill">3 passes + tropes</span><span class="pill">Nothing written to the CMS or relay</span></div>
+</header>
+
+<section id="run"><h2><span class="n">01</span>The run at a glance</h2>
+<p class="lede">About 70 minutes of Claude's time when nothing breaks, and the walks set the floor. Each step leaves a file you can point to.</p>
+<div class="steps">
+<div class="step"><span class="k">STEP 1</span><b>Re-seat</b><small>Read the four law docs fresh, compare with the last copy, list rules newer than your notes. Check Content Canvas SINCE and tool versions.</small></div>
+<div class="step"><span class="k">STEP 2</span><b>Facts</b><small>Live graph, status, rulings, KG objective, book pages, video transcript, every applet zip, trope branded lines.</small></div>
+<div class="step"><span class="k">STEP 3</span><b>Walks</b><small>Main walk at child pace; wrong-and-idle walk; short probes for single claims. The TTS log is the record of what was said.</small></div>
+<div class="step"><span class="k">STEP 4</span><b>Child pass</b><small>A fresh subagent reads only contact sheets and a neutral timeline, as a child of the journey's grade.</small></div>
+<div class="step"><span class="k">STEP 5</span><b>Cadence pass</b><small>Who acts when, time to the first real choice, pacing table, sweet-or-oops table, reduced flow.</small></div>
+<div class="step"><span class="k">STEP 6</span><b>Trope pass</b><small>Every trope instance: placement, branded line as written, setup line, keep-in-mind line.</small></div>
+<div class="step"><span class="k">STEP 7</span><b>Config pass</b><small>The graph and applet fields behind each finding. Trace to a field before calling anything platform.</small></div>
+<div class="step"><span class="k">STEP 8</span><b>Filter and verify</b><small>Every card through Aswin's calls; every card checked against its own frame; every rule id checked against the law.</small></div>
+<div class="step"><span class="k">STEP 9</span><b>Publish</b><small>A private page with filters, and a clean standalone file for the owner with no review notes.</small></div>
+<div class="step"><span class="k">STEP 10</span><b>Comments</b><small>Read every comment, never resolve; apply, republish, send a fresh file, fold the calls into the standard.</small></div>
+</div>
+</section>
+
+<section id="time"><h2><span class="n">01b</span>How long it takes</h2>
+<p class="lede">Claude's wall-clock time on G04C05ST1J3, from the file timestamps the run left (IST, 6 November). None of this is the reviewer's time. "Clean" is the same step with nothing going wrong.</p>
+<div class="tw"><table>
+<tr><th>Step</th><th>Actual</th><th>Clean</th><th>What the time went on</th></tr>
+<tr><td>Re-seat</td><td>4 min<br><span class="mono">11:33 to 11:37</span></td><td>4 min</td><td>Four docs in chunks, diff against the morning copy, Canvas date, tool versions</td></tr>
+<tr><td>Facts</td><td>7 min<br><span class="mono">11:37 to 11:44</span></td><td>7 min</td><td>Graph dump, rulings (70 rows), seven applet zips, KG packet (190k characters), book pp.63 to 69, transcript, trope lines, rule texts</td></tr>
+<tr><td>Walks, main and wrong in parallel</td><td>2 h 10 min<br><span class="mono">11:43 to 13:54</span></td><td>20 min</td><td>The journey is about 14 minutes on the right path and 16 on the wrong one, plus loading. Two full attempts (40 min each) looped on the new quiz screen, a probe fixed it, the third attempt stuck on the second quiz's options until noticed (35 min), then 6.1 to the end was walked separately (5 min)</td></tr>
+<tr><td>Child pass</td><td>4 min<br><span class="mono">13:53 to 13:57</span></td><td>5 min</td><td>Contact sheets and timelines in under a minute; the subagent read 24 sheets in about 3 minutes</td></tr>
+<tr><td>Cadence, trope and config passes</td><td>overlapped the walks</td><td>15 min</td><td>Done while walks ran: frame composites, TTS counts, pixel reads, rulings matched to findings</td></tr>
+<tr><td>Cards and page</td><td>8 min<br><span class="mono">13:56 to 14:04</span></td><td>15 min</td><td>16 cards, five page sections, card images, rule-id check, owner file, render check, publish. Fast here because the findings were drafted during the walks</td></tr>
+<tr><td>Standard and memory</td><td>2 min</td><td>2 min</td><td>New filter items and the walker note</td></tr>
+<tr><td><b>Total</b></td><td><b>2 h 31 min</b></td><td><b>about 70 min</b></td><td>The walks are the floor: a review cannot be faster than the journey plays, so start them as early as possible and analyse while they run</td></tr>
+</table></div>
+<p class="foot">After publishing: the filter bug took 5 minutes to find and fix. The comment round is not timed here: on G04C05ST1J4 the files show only when the edits ended, not when reading the comments began.</p>
+</section>
+
+<section id="reseat"><h2><span class="n">02</span>Re-seat and facts</h2>
+<p class="lede">Memory is a warm start, never the proof. The relay read is what a card cites.</p>
+<h3>Re-seat</h3>
+<ul>
+<li><code>get_doc</code> for RULES-AND-GUIDELINES, BUILD-GUIDE, RELAY-SEAT-GUIDE, SEAT-FIRST-PROMPT. Large docs come in chunks: follow <code>next_offset</code>, check every chunk carries the same <code>version</code>, write to a file, never a pipe. Diff against the last copy.</li>
+<li>List the rules whose <em>Since</em> is newer than your notes. On 2026-11-05 most of Aswin's earlier calls became law, so a finding against them is now a <b>breach</b>, not a preference.</li>
+<li>Content Canvas: <code>read_source journey_studio_mcpiser sources/content_canvas/SINCE</code>. Tools: <code>tool_versions</code> against <code>.tools/.relay-tool-versions.json</code>; a mismatch means Aswin runs the installer.</li>
+<li>Compare each rule's date with the journey's approvals and say so on the page: a breach is against today's law.</li>
+</ul>
+<h3>Facts, all through the relay</h3>
+<div class="tw"><table>
+<tr><th>What</th><th>How</th><th>What to pull out</th></tr>
+<tr><td>Live graph</td><td><code>cms_get /v1/journey-composer/&lt;id&gt;</code></td><td>The key from the title, version, owner. Beats live under <code>nodes[].subNodes</code>. Dump every beat's fields, lines and word counts.</td></tr>
+<tr><td>Status and rulings</td><td><code>journey_status</code>, <code>feedback_list</code></td><td>Stage, what the owner already flagged, every "ruled" and "human-call" row with its rule ids. A ruled item that still hurts is "ruled, still bites".</td></tr>
+<tr><td>KG objective</td><td><code>kg_nm_get_objective</code> with chapter and lo id</td><td>The ladder, each checkpoint's common mistakes (Spark's claim should be one), words needed, teaching notes, book questions, video tags with their useful time range.</td></tr>
+<tr><td>Book</td><td><code>kg_get_source_pages</code></td><td>The book's own words for each idea: the one word you will lock.</td></tr>
+<tr><td>Video</td><td><code>asset_transcript</code></td><td>Its terms (they need mapping later) and whether the clip stops inside the KG's useful range.</td></tr>
+<tr><td>Applets</td><td><code>cms_get /v1/mcp-simulation/&lt;id&gt;/download --save</code>, unzip</td><td>Dialogue file with word counts, <code>policy.json</code> (wrong limit, idle), step ids and pivotal steps, the right answers, trope calls.</td></tr>
+<tr><td>Tropes</td><td>the applet's <code>shared/tropes.js</code></td><td>Each trope's <code>brandedLine</code>. Branded lines are not the seat's to reword.</td></tr>
+</table></div>
+</section>
+
+<section id="walks"><h2><span class="n">03</span>The walks</h2>
+<p class="lede">Three kinds, on the share link, muted, with frames every few seconds and around every line.</p>
+<ul>
+<li><b>Main walk</b> at child pace, right answers, chips after a short wait. Gives the timeline and most frames.</li>
+<li><b>Wrong-and-idle walk.</b> A map keyed <code>beat:step</code> with the wrong moves first and the right move last, so the walker never stalls. Miss each gate three times to see the whole ladder. Hold one gate untouched for 150 to 170 seconds to hear the hint, the nudges and the hand-off. Pick the wrong Spark chip.</li>
+<li><b>Probes</b> for single claims: skip to a beat, do one thing, read the log.</li>
+<li><b>The TTS log is the authority</b> on what was spoken. The walk log drops repeated lines; the TTS log shows "Try again" three times when it was said three times, and shows silence when nothing was said.</li>
+<li><b>Prove visual claims from pixels.</b> A pale button is a pixel read across frames (grey 233,236,239 against blue), not a guess.</li>
+</ul>
+</section>
+
+<section id="child"><h2><span class="n">04</span>Child pass: what jumps out</h2>
+<p class="lede">The child pass is a fresh subagent with no rules, no config and no step names: contact sheets of six frames labelled by time, and a neutral timeline of what was said, shown and done. Tell it which waits are the script's, which text is on screen only, and add the video's narration. Then check its claims against frames: load gaps and hidden DOM text are not findings.</p>
+<p>These are the tells that came up again and again. Red ones were flags on at least one journey; amber ones were near flags.</p>
+<div class="tells">
+<div class="tell"><b>The trap after the answer</b><span>Spark's claim comes after Max or the board has already shown why it is wrong, so the chip tests memory. <em>J4, J3</em></span></div>
+<div class="tell"><b>Spark never comes back</b><span>The trap opens as a conversation and ends as a report ("Spark guessed two"). Spark should own it in one line. <em>J3</em></span></div>
+<div class="tell"><b>A word before its board</b><span>"Name a part" before naming, "below the line" when the board said "bottom number", a video's "one over two" never mapped. <em>J3, J4, ST4J1</em></span></div>
+<div class="tell"><b>Two names for one thing</b><span>Quarter and one fourth, parts and bands, picked and took. Lock one word from the book, then the KG. <em>all four</em></span></div>
+<div class="tell"><b>Saying what the board shows</b><span>The key idea spoken five, six, fourteen times in slightly different words. The visual carries it. <em>ST4J1, J4</em></span></div>
+<div class="tell"><b>Re-teaching after the last act</b><span>The child does the thing, then Max explains it all again, defines a new term and locks it in a vault. <em>J3, ST4J1</em></span></div>
+<div class="tell"><b>The same act, again</b><span>Fill the whole five times; tap each of eight pieces. Prefer one tap and an animated count; keep the acts that are new. <em>J3, ST4J1</em></span></div>
+<div class="tell"><b>"You did it" after the tutor did it</b><span>Credits and recaps claim the child's move after a hand-off. Say "we explored". <em>J1, J4, J3</em></span></div>
+<div class="tell"><b>Silence where a reply belongs</b><span>A wrong quiz answer with nothing spoken; a nudge ladder that runs out and leaves minutes of quiet. <em>J3, J4</em></span></div>
+<div class="tell"><b>"Module complete!" in the middle</b><span>Mid-journey key ideas titled as the end. The child asks "is it over?" <em>ST4J1, J3</em></span></div>
+<div class="tell n"><b>Long replies to right answers</b><span>18 to 21 words where "Nice." or "Yes. One over four." would do. <em>all four</em></span></div>
+<div class="tell n"><b>Promises that do not match the act</b><span>"Draw" for a tap, "look under each part" when the label is above, "how a fraction has its name" when the goal says why. <em>J4, J3</em></span></div>
+<div class="tell n"><b>Questions nobody answers</b><span>A spoken question with no chip, button or act to take the answer. Say what comes next instead. <em>J1, J4</em></span></div>
+<div class="tell n"><b>A caption over the thing being named</b><span>Fine when the asset stays recognisable; a flag when it hides the fraction the line is about. <em>J4, J3</em></span></div>
+</div>
+</section>
+
+<section id="cadence"><h2><span class="n">05</span>Cadence pass</h2>
+<p class="lede">Teaching flow, arc, Max and Spark voice, and pacing for the age.</p>
+<div class="two"><div>
+<h3>Build these from the walk</h3>
+<ul>
+<li><b>Who acts when.</b> Every child act and every Max-only stretch, with times. Mark the first real choice: a good journey gets the child deciding in the first minute.</li>
+<li><b>Longest stretch with no act.</b> On G04C05ST1J3 it was five minutes: a video, a 48-second snapshot and a 73-second demo in a row.</li>
+<li><b>Pacing table:</b> needs more time, too slow, fine. Do not flag a video for length alone; flag what follows it.</li>
+<li><b>Sweet-or-oops table:</b> each long reply, and the word or two it could be.</li>
+<li><b>Counts from the TTS log:</b> sentences over 16 words, praise lines, how often the key phrase is said, which voice ids spoke.</li>
+</ul></div><div>
+<h3>Then propose a reduced flow</h3>
+<ul>
+<li>Set today's beats against a trimmed spine, beat by beat, with seconds saved from the walk.</li>
+<li>Keep every checkpoint, the key-ideas beats and the video.</li>
+<li>Cut: repeated acts, a demo that repeats a later demo, quiz items that repeat the case just shown, re-teaching after the last act, slides that only set up the answer.</li>
+<li>Move what is in the wrong place, such as a trap that needs to come before its evidence.</li>
+<li>Say plainly that the timings are estimates and nothing was played.</li>
+</ul></div></div>
+</section>
+
+<section id="tropes"><h2><span class="n">06</span>Trope pass</h2>
+<p class="lede">List every trope instance in one table: where, which trope, what was said around it, and a reading. Read the branded lines from the applet's own <code>tropes.js</code>.</p>
+<div class="tw"><table>
+<tr><th>Check</th><th>What good looks like</th></tr>
+<tr><td>Branded line</td><td>Said as written. "Let's recall what we already know.", not "Let's recall how to make equal parts." No tail added ("Let's do and learn and see how many..."). The setup line after it carries the task.</td></tr>
+<tr><td>Placement by class</td><td>Phase cards (watch, do, solve) open the applet; recall and math trap play first, then reveal; snapshot, vault, twist and shout-out-loud close where the idea lands.</td></tr>
+<tr><td>Snapshot and vault</td><td>One conclusive keep-in-mind line spoken after the branded line, over a board that holds that idea. Not an end-screen flourish for a long sequence.</td></tr>
+<tr><td>Snapshot after a video</td><td>Summarises the video and maps its words to the book's ("one over two" is the 1/2 on the board). After it, the video's words stop.</td></tr>
+<tr><td>What the vault holds</td><td>The book's idea, not a new term the child does not need.</td></tr>
+<tr><td>Spark's trap</td><td>No trap card is needed when Max's question and Spark's claim carry it. The claim is a KG common mistake, placed before its evidence, and Spark owns the resolution.</td></tr>
+<tr><td>Rhythm</td><td>Count them. Four do-and-learn cards, two snapshots and a vault in fourteen minutes is a lot; each close should earn its place.</td></tr>
+</table></div>
+</section>
+
+<section id="config"><h2><span class="n">07</span>Config pass: what jumps out</h2>
+<p class="lede">Grep these first. Each has been the cause of a child-visible problem, and each is one field.</p>
+<div class="tw"><table>
+<tr><th>Field</th><th>What to look for</th><th>Child sees</th></tr>
+<tr><td><code>advanceAfterSeconds</code> on tap beats</td><td>Must be 0 where <code>advanceOn</code> is tap. 1 makes the arrow grey while Max says "tap the blue arrow".</td><td>A dead button</td></tr>
+<tr><td><code>quizSpeakQuestion</code></td><td>True on every quiz beat, with the stem in words and notation in <code>explanationImage</code>.</td><td>Reading alone</td></tr>
+<tr><td><code>wrongAnswerResponse</code>, <code>explanation</code></td><td>Each item has a wrong reply; the right reply is short. <code>optionResponses</code> are not spoken: leave them empty.</td><td>Silence on a miss</td></tr>
+<tr><td><code>objectivesTitle</code></td><td>Set on every mid-journey key-ideas beat.</td><td>"Module complete!" too early</td></tr>
+<tr><td><code>objectiveItems[].text</code>, recap <code>dialogue</code></td><td>Past tense, what was done, "we". Not the objective read back, not "you".</td><td>Claims they did not make</td></tr>
+<tr><td><code>advanceAfterDialogue</code></td><td>Names the button, promises the next thing in accurate words, no achievement line.</td><td>"Now you know..."</td></tr>
+<tr><td>mcpsim beat <code>dialogue</code></td><td>Empty or Spark's; Max's opening lives in the applet.</td><td>Two openers</td></tr>
+<tr><td>Applet <code>wrongBy</code> replies and <code>policy.wrong_limit</code></td><td>Do the written rungs actually play? Walk three misses. Two rungs, then guided handling, then the tutor's move.</td><td>"Try again" three times</td></tr>
+<tr><td>Applet idle ladder</td><td>A silent hint, three nudges, a hand-off, and no long silence after.</td><td>Minutes of quiet</td></tr>
+<tr><td>Stage steps on Spark beats</td><td>Does Spark stay for the resolution, or exit on the next beat's entry?</td><td>Spark gone before it lands</td></tr>
+<tr><td><code>voice_id</code></td><td>One Max voice, one Spark voice. A mismatch is one "engg" line, not a card.</td><td>Possibly two Maxes</td></tr>
+</table></div>
+<p>Trace each finding to a field before calling it platform. Three things first filed as platform were config: spoken quiz feedback, tap to advance, the recap title.</p>
+</section>
+
+<section id="filter"><h2><span class="n">08</span>The filter</h2>
+<p class="lede">Every finding goes through these before it becomes a card. Most are now law; the rule id is where to read it fresh.</p>
+<div class="two"><div>
+<h3>What belongs on the page</h3>
+<ul>
+<li>Only what a seat and a human can fix. Engineering items get one line.</li>
+<li>Configurable before platform.</li>
+<li>Do not over-read: a first-option pattern or a few seconds of waiting is not a finding.</li>
+<li>Weigh it against the journey's goal: a non-primary misconception needs no trap.</li>
+<li>Do not flag video length alone.</li>
+<li>It must help the human: process the seat handles anyway, and checks nobody acts on, are not cards.</li>
+<li>Check the card against its frame. Silence from Aswin is not approval.</li>
+</ul>
+<h3>Words</h3>
+<ul>
+<li>Lock one word from the book, then the KG. Offer no alternatives. <code>voice-cpa-02</code>, <code>plan-spine-11</code></li>
+<li>No new word the child does not need.</li>
+<li>Book questions keep their words; reword only what the seat wrote. <code>check-items-03</code></li>
+<li>Never call a fraction a "name": say "one half of the small square".</li>
+</ul></div><div>
+<h3>Voice</h3>
+<ul>
+<li>The visual carries it. No Mojo Jojo. <code>voice-max-03</code></li>
+<li>Replies are a word or two: nice, good, sweet. <code>voice-applet-03</code></li>
+<li>Never give the reason and then ask for it.</li>
+<li>Crisp parallel lines into one. <code>voice-max-02</code></li>
+<li>No achievement lines. Promise what comes next, accurately. <code>shape-arc-08</code></li>
+<li>No question without a way to answer it. <code>voice-cpa-04</code></li>
+</ul>
+<h3>Flow and scaffolds</h3>
+<ul>
+<li>When the last act is done, stop. <code>voice-applet-07</code></li>
+<li>After a video, a snapshot maps its words. <code>shape-node-09</code></li>
+<li>A trap can be Max's reply to Spark's claim, in one short line; Spark then owns the resolution.</li>
+<li>Recaps say "we explored". <code>shape-arc-03</code></li>
+<li>A finger on first-time and tutor-driven taps; tap-to-advance on beats that wait; buttons enabled when Max names them. <code>applet-play-13</code>, <code>applet-play-03</code>, <code>applet-pace-03</code></li>
+<li>A caption over a still-recognisable asset is an accepted exception.</li>
+</ul></div></div>
+<blockquote>let the visual carry the information, it need not be spoken repeatedly. I like to think of this as bubbles as mojojo instance - saying the same thing over and over again, in the same and slightly different words - it is not helpful.<cite>Aswin, on G05C02ST4J1</cite></blockquote>
+<blockquote>I think you should look at only feedback that a seat + human can fix, not engg platform side<cite>Aswin, on G05C02ST4J1</cite></blockquote>
+</section>
+
+<section id="lines"><h2><span class="n">09</span>Lines that work</h2>
+<p class="lede">Wording Aswin chose or approved. Use them as patterns, then check they fit the board in front of you.</p>
+<div class="bank">
+<div class="say"><div class="q">"Nice." / "Good." / "Sweet."</div><div class="w">A routine right answer. The board shows why.</div></div>
+<div class="say"><div class="q">"Not yet. Look at the bottom number."</div><div class="w">A first wrong reply that points without telling.</div></div>
+<div class="say"><div class="q">"We explored halves on the flower and the star."</div><div class="w">A recap row that is true whoever made the move.</div></div>
+<div class="say"><div class="q">"Let's explore what happens when each half is folded again."</div><div class="w">What comes next, in place of a question nobody answers.</div></div>
+<div class="say"><div class="q">"Next, I'll bring the rule in for you to fill the blanks, to really lock our learning in."</div><div class="w">A promise that names the act.</div></div>
+<div class="say"><div class="q">"Both whole bars have 8 pieces. Friend one took 2. Friend two took 5."</div><div class="w">Parallel statements made crisp.</div></div>
+<div class="say"><div class="q">"Looking at this in different ways helps. Let's think of parts of beakers being filled next."</div><div class="w">A bridge to an alternate specimen.</div></div>
+<div class="say"><div class="q">"So no, Spark. This same triangle is one half of the small square, and one-fourth of the big triangle."</div><div class="w">Max answering Spark plainly, with no "name".</div></div>
+</div>
+</section>
+
+<section id="cards"><h2><span class="n">10</span>Cards and the page</h2>
+<div class="two"><div>
+<h3>A card has</h3>
+<ul>
+<li>A stable id (threads anchor to it), beat and time, a title in plain words.</li>
+<li>What is heard, the screenshot (two frames stacked when it is a before and after), why it seems wrong, one possible fix.</li>
+<li>The rule ids in full, checked against today's law, and the proof: frames, log lines, graph fields, ruling numbers.</li>
+<li>Severity: <span class="chip flag">flag</span> or <span class="chip near">near flag</span>.</li>
+</ul>
+<div class="legend"><span class="chip">Breach</span><span class="chip">Ruled, still bites</span><span class="chip">Config gap</span><span class="chip">No rule covers it</span><span class="chip">Aswin's direction</span><span class="chip">Unproven</span></div>
+<p class="foot">Tag each as a journey fix, a pattern (seen on another journey, a candidate only) or a law gap. Lens: child, cadence, config, trope.</p>
+</div><div>
+<h3>The page, in order</h3>
+<ol>
+<li>The short version: blockers or none, the main problem in two sentences, counts.</li>
+<li>Where to start, in fix order.</li>
+<li>Who acts when.</li>
+<li>Pacing; sweet or oops.</li>
+<li>Wrong answers and idle; tropes one by one; words before they are taught; a reduced flow.</li>
+<li>What worked; what a child would and would not understand.</li>
+<li>The cards, with filters that actually hide cards.</li>
+<li>What this could change beyond the journey; what this could not see.</li>
+</ol>
+<p class="foot">The owner's file is the same page with review notes, other journeys, file paths and comment history removed, speaking to the owner as "you". Check it for leaks and dashes before sending. Hyphens only.</p>
+</div></div>
+</section>
+
+<section id="comments"><h2><span class="n">11</span>The comment loop</h2>
+<ul>
+<li><b>Read every comment, resolve none.</b> Plain comments can be read: open the page in the browser pane, show all comments, and read each article with its "On card" anchor.</li>
+<li><b>Check each against the journey,</b> then apply: rewrite, remove or withdraw cards. Keep the old version beside the new one.</li>
+<li><b>Republish the page, rebuild the owner's file,</b> and fold the calls into the standard (as numbered filter items, in Aswin's words) and into memory.</li>
+<li>A comment that corrects the method ("When I played it, I heard these lines said") changes the standard, not just the card.</li>
+</ul>
+<blockquote>this is not true, even plan comments can be read... don't 'resolve' them, read them and update<cite>Aswin, on G04C05ST1J4</cite></blockquote>
+</section>
+
+<section id="traps"><h2><span class="n">12</span>Traps in the mechanics</h2>
+<div class="tw"><table>
+<tr><th>Trap</th><th>What happened</th><th>Do this</th></tr>
+<tr><td>Chunked docs</td><td>A piped <code>get_doc</code> was cut short; a fetch script failed on the chunk shape.</td><td>Follow <code>next_offset</code>, check the version, write to a file.</td></tr>
+<tr><td>The quiz screen changed</td><td>The walker looped on Previous and Next question for 30 minutes, then clicked a calculator key.</td><td>Click options by role and letter, give the quiz its own clock, probe one quiz with skip-to before a full walk.</td></tr>
+<tr><td>Gesture steps with no expected answer</td><td>The walker stalled on a drag.</td><td>Drive it through the walk's command file with a bridge call.</td></tr>
+<tr><td>Connection drops</td><td>A walk lost the session mid-video.</td><td>Restart with skip-to; never rerun the whole walk for one beat.</td></tr>
+<tr><td>A welcome that "never plays"</td><td>Silent in scripted share-link walks, heard in a real play.</td><td>Confirm a skip in a real play before filing it.</td></tr>
+<tr><td>Hidden DOM text</td><td>The child pass read calculator labels that were never on screen.</td><td>Check child claims against frames.</td></tr>
+<tr><td>A wrong rule id</td><td>A card cited an id that did not exist.</td><td>Validate every id against the fetched law before publishing.</td></tr>
+<tr><td>Filters that only count</td><td>The card style overrode <code>hidden</code>, so filters changed the counter and nothing else.</td><td><code>.card[hidden]{display:none}</code>, and click every filter once in a headless render.</td></tr>
+<tr><td>Secrets in logs</td><td>A probe log held a token and a test email.</td><td>Redact straight away.</td></tr>
+</table></div>
+</section>
+
+<section id="cycles"><h2><span class="n">13</span>How the method grew</h2>
+<div class="cycle">
+<div class="cyc"><div><b>G05C02ST4J1</b><div class="when">4 Nov, 39 comments</div></div><div>The first review filed configurable things as platform limits and flagged patterns that did not matter. Aswin set the frame: only seat-fixable findings, configure before platform, lock one word, the visual carries it, simple replies, one tap and an animated count, a snapshot after a video, a finger on tutor taps.</div></div>
+<div class="cyc"><div><b>G04C05ST1J1</b><div class="when">5 Nov, 8 comments</div></div><div>Snapshots and vaults need a keep-in-mind line. Recaps say "we explored". No question without an answer. After two misses, the flow moves on (now guided handling, by law).</div></div>
+<div class="cyc"><div><b>Re-seat</b><div class="when">6 Nov</div></div><div>Most of the calls above became law on 5 Nov. Findings against them became breaches with rule ids, dated against the approvals.</div></div>
+<div class="cyc"><div><b>G04C05ST1J4</b><div class="when">6 Nov, 5 comments</div></div><div>Wrong replies as "Not yet. Look at the bottom number." A trap can be Max's reply to Spark. Never call a fraction a "name". A caption over a recognisable asset is fine. Confirm a skipped welcome in a real play. Comments are read, never resolved.</div></div>
+<div class="cyc"><div><b>G04C05ST1J3</b><div class="when">6 Nov, 4 asks mid-run</div></div><div>A trope pass, instance by instance. Spark owns the resolution. A table of terms said before they are taught. A reduced flow with seconds saved.</div></div>
+</div>
+<p class="foot" style="margin-top:14px">The source of truth is <code>REVIEW-STANDARD.md</code> in this kit, with Aswin's comments in his own words. This page is its readable summary as of 6 November 2026; when they disagree, the standard and the fresh law win.</p>
+</section>
+<section id="prompt"><h2><span class="n">14</span>The seat prompt</h2>
+<p class="lede">Everything above as one message for a fresh seat. Fill in the share link and the grade, paste it, and the seat runs the review.</p>
+<div class="prompt-box"><button class="copy" type="button" id="copyBtn">Copy prompt</button><pre id="promptText">Review this published journey as a child would meet it.
+
+Share link: [share link]
+Grade: [the journey&#x27;s own grade]
+
+Ground rules
+- Prove, do not assume. Every claim cites a relay read, a frame, or a line from the TTS log.
+- Nothing goes to the CMS, the relay or seat_feedback. Copy law: hyphens only, never em or en dashes.
+- Raise only what a seat and a human can fix. Engineering items get one line.
+
+1. Re-seat. Read RULES-AND-GUIDELINES, BUILD-GUIDE, RELAY-SEAT-GUIDE and SEAT-FIRST-PROMPT fresh with get_doc (follow next_offset, write to a file). Note the rules dated after the journey&#x27;s approvals. Check tool_versions.
+
+2. Facts. From the live graph, establish the key, the version and the owner. Read journey_status and feedback_list for the owner&#x27;s rulings. Read the KG objective (checkpoints, common mistakes, words needed), the book pages, the video transcript, every applet zip (dialogues, policy, steps) and each trope&#x27;s brandedLine.
+
+3. Walk it on the share link, muted, with frames every few seconds:
+   - a main walk at child pace;
+   - a wrong walk: miss every gate three times, pick the wrong Spark chip, hold one gate untouched for 170 seconds.
+   The TTS log is the record of what was spoken.
+
+4. Child pass. Give a fresh subagent only contact sheets and a neutral timeline (no rules, no config). It reads as a child of that grade and flags anything confusing, out of place, redundant, tedious or not connected, any word used before it is taught, and any reply that could have been &quot;sweet&quot; or &quot;oops&quot;.
+
+5. Cadence pass. Who acts when, and when the first real choice comes. Where things need more time, and where they are too slow. Max and Spark voice against the law. Propose a reduced flow that keeps every checkpoint, with the seconds it saves.
+
+6. Trope pass. For each trope: placement, the branded line as written, the setup line around it, and a keep-in-mind line after each snapshot and vault.
+
+7. Config pass. Trace each finding to a field before calling it platform. Check first:
+   - advanceAfterSeconds 0 on tap beats;
+   - quizSpeakQuestion, and wrongAnswerResponse on every quiz item;
+   - objectivesTitle, with recap rows that say &quot;we explored&quot;;
+   - whether the wrong-answer rungs actually play;
+   - the idle ladder;
+   - whether Spark stays to own the resolution.
+
+8. Filter every finding:
+   - Lock one word from the book, then the KG.
+   - The visual carries the idea: no saying it again.
+   - Replies are a word or two (nice, good, sweet); a wrong reply reads like &quot;Not yet. Look at the bottom number.&quot;
+   - No achievement lines, no question without an answer taken, and stop after the last act.
+   - The trap comes before its evidence, and Spark owns the resolution.
+   - Don&#x27;t flag video length alone, and don&#x27;t over-read.
+   - Check every card against its frame, and every rule id against the law.
+
+Output
+- One private artifact page. Its sections:
+  - short version
+  - where to start
+  - who acts when
+  - pacing
+  - sweet or oops
+  - wrong answers
+  - tropes
+  - words before they are taught
+  - reduced flow
+  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, and a status
+  - what worked
+  - what this could not see
+- One standalone file for the owner with no review notes.
+- Done is the link, the file, and the top findings. Then read my comments on the page, never resolve them, and apply them.</pre></div>
+</section>
+<section id="kit"><h2><span class="n">15</span>What is in this kit</h2>
+<p class="lede">Everything this page describes, as files. Start with <code>README.md</code>: it covers setup, every walker flag and command, and how to read the TTS log.</p>
+<div class="tw"><table>
+<tr><th>File</th><th>Use it for</th><th>Step</th></tr>
+<tr><td><code>HOW-TO-REVIEW-A-JOURNEY.html</code></td><td>This page.</td><td>All</td></tr>
+<tr><td><code>SEAT-PROMPT-REVIEW-A-JOURNEY.md</code></td><td>The one message that starts a seat on a review.</td><td>All</td></tr>
+<tr><td><code>REVIEW-STANDARD.md</code></td><td>The method in full, the child pass prompt, the filter with rule ids, and Aswin's comments in his words.</td><td>All</td></tr>
+<tr><td><code>README.md</code></td><td>Setup, commands, flags, the cmd.txt bridge calls, the TTS log, pitfalls.</td><td>3 to 9</td></tr>
+<tr><td><code>walk.mjs</code></td><td>Main, wrong-and-idle and probe walks on a share link: frames, walk.log, and net.log with every TTS line.</td><td>3</td></tr>
+<tr><td><code>examples/</code></td><td>Wrong-answer and idle maps from G04C05ST1J3, keyed <code>beat:step</code>.</td><td>3</td></tr>
+<tr><td><code>child_packet.py</code></td><td>Contact sheets and a neutral timeline for the child pass subagent.</td><td>4</td></tr>
+<tr><td><code>quad.py</code>, <code>pair.py</code></td><td>Four frames on one image to check a claim; two stacked frames for a card.</td><td>8</td></tr>
+<tr><td><code>page-template/</code></td><td><code>build.py</code> with <code>head.html</code> and <code>tail.html</code>: turns cards and sections into the private page and the owner's file, with working filters, and checks both for dashes and leaks.</td><td>9</td></tr>
+<tr><td><code>example-review/</code></td><td>A small review folder the builder runs on: two cards, the sections, an owner.json. Copy its shape.</td><td>9</td></tr>
+<tr><td><code>worked-example/</code></td><td>The finished owner file for G04C05ST1J3: 16 cards and every section, as a reviewer hands it over.</td><td>9</td></tr>
+</table></div>
+</section>
+</main>
+</div>
+<script>
+(function(){var b=document.getElementById('copyBtn'),t=document.getElementById('promptText');
+b.addEventListener('click',function(){var txt=t.textContent;
+ function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy prompt'},1800)}
+ function fallback(){var r=document.createRange();r.selectNodeContents(t);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);done('Selected, press Ctrl or Cmd + C')}
+ try{navigator.clipboard.writeText(txt).then(function(){done('Copied')},fallback)}catch(e){fallback()}});})();
+</script>
+</body>
+</html>

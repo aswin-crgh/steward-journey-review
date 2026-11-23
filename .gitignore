@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+# Walk output and logs can hold share-link tokens and a test student's id or email. Never commit them.
+pull/
+out/
+*.log
+cmd.txt
+node_modules/
+__pycache__/

@@ -1,0 +1,7 @@
+{"2.1:s1":[{"action":"cut","args":{"lines":[2,4]}},{"action":"cut","args":{"lines":[1,4,6]}},{"action":"cut","args":{"lines":[2,4,6]}}],
+ "2.4:press":[{"action":"press","args":{"n":4}},{"action":"press","args":{"n":6}},{"action":"press","args":{"n":5}}],
+ "2.4:bottom":[{"action":"bottom","args":{"d":"1"}},{"action":"bottom","args":{"d":"6"}},{"action":"bottom","args":{"d":"4"}},{"action":"bottom","args":{"d":"5"}}],
+ "2.4:top":[{"action":"top","args":{"n":"5"}},{"action":"top","args":{"n":"1"}}],
+ "2.4:name":[{"action":"choose","args":{"i":0}},{"action":"choose","args":{"i":2}},{"action":"choose","args":{"i":1}}],
+ "5.1:mcq":[{"action":"choose","args":{"i":0}},{"action":"choose","args":{"i":0}},{"action":"choose","args":{"i":1}}],
+ "7.1:ask":[{"action":"choose","args":{"i":0}},{"action":"choose","args":{"i":2}},{"action":"choose","args":{"i":1}}]}
