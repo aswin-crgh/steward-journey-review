@@ -4,13 +4,15 @@
 
 Built from two runs on 2026-11-04 and 05: G05C02ST4J1 (owner Divyanshu, 39 comments from Aswin) and G04C05ST1J1 (owner Kapil, 8 comments, after the first set was applied).
 
-Sections 1 and 2 are prompts to paste. Section 3 is the filter every finding goes through. Sections 4 to 6 are the output and the mechanics. Section 7 holds the reviewers' comments in their own words: Aswin's on four journeys, and a human reviewer's document on G06C07ST3J1.
+Sections 1 and 2 are prompts to paste. Section 3 is the filter every finding goes through. Sections 4 to 6 are the output and the mechanics. Section 7 holds the reviewers' comments in their own words: Aswin's on four journeys, a human reviewer's document on G06C07ST3J1, and a reviewer's plays in December 2026. Section 8 is the reviewer-led review: the reviewer plays, and each pointer becomes a card.
 
 These are calls made on two journeys, so check each against the journey under review. Rules are read fresh each time, never from this file.
 
 **Re-seat, 2026-11-06.** The law dated 2026-11-05 took in most of section 3. Where a filter item now has a rule, its id is given in brackets, and a finding against it is a Breach, not "Aswin's direction". Re-read each of those ids with `get_doc` before citing it.
 
 **Design and timing, 2026-11-24.** G06C07ST3J1 was reviewed twice: by Claude with this kit, and by a human reviewer in their own play, with a review document of 33 pointers. The two found almost entirely different things. Of the human's 24 visual-design and UI findings, Claude's walk found one; of Claude's 18 content and story findings, the human found eight. The walk could not see motion, easing, reveal order or component states, and had no threshold for a slow reply. So this standard adds a design pass and a timing pass (sections 1, 3 and 6), probes that leave the planned roads, and a bucket on every card. Many of the new filter items have no rule yet: a finding against one is "Reviewer's direction" or "No rule covers it" until the law takes it in.
+
+**Reviewer-led reviews, 2026-12-08.** Two journeys were then reviewed the other way round: the reviewer played each build and sent pointers one at a time, mostly as annotated screenshots and sketches, and each became a card the moment it arrived (G07P1C08ST5J1 in two rounds and G05C02ST5J2: 46 pointers). That way of working is section 8. The cards now carry the reviewer's three tags, VCC, design system and story/pedagogy, in place of visual design, UI and content (section 4), and what the reviewer kept coming back to is filter items 72 to 91.
 
 ---
 
@@ -186,6 +188,45 @@ These came from a human reviewer's own play. Each is a direction until the law o
 70. **The same choreography resolves the same idea.** A twist or a later case reuses the motion that taught the idea (9.4 reuses 4.2's circle fill), so the child recognises the move. Keep it through rework. [`applet-design-11`]
 71. **Judge motion from video, never one still.** A still can catch a transition half way; two first claims on G06C07ST3J1 (overlapping digits, circles "jumping") were frames caught mid-animation.
 
+### From a reviewer's plays (G07P1C08ST5J1 and G05C02ST5J2, November and December 2026)
+
+What the reviewer looked at again and again, over three rounds on two journeys, in pointers sent as annotated screenshots and sketches. Most are directions; cite the nearest rule. Several fixes go against a Content Canvas default: mark those cards Override (section 4).
+
+Openings and recalls
+
+72. **A word problem opens as a scene Max builds while telling it.** The picture of the situation first (the bus on its road, then the view widens to the camp site; the tank filling as the tap runs; the book's edge with a page tag moving down), what to find as a short phrase on top ("Total distance to campsite = ?"), the clue as a fact under the picture. No printed full question, no Step 1-2-3 row, no Given / To find card, no "Read along with me". Then straight to step 1 on the picture. [`voice-cpa-05-nothing-assumes-competence`, `applet-play-20-voice-is-the-question`, `shape-chips-01-chip-or-canvas`]
+73. **Every problem in a journey opens the same way.** Once one problem is built as a scene, the next ones follow the same unfolding, so the child spends attention on what is new (here three parts known, not one; a time as the whole). [`applet-design-12-interaction-earns-its-place`]
+74. **A recall is generic and quick, in the voice of something known.** No new characters or story; two short instances that change one thing (1/4 of 12, then 1/6 of 12), the second done in one move; "We know that...", "Remember...", never "In maths, 'of' means...". [`shape-arc-07-recall-stays-prior`, `voice-max-03-state-once-then-credit`, `plan-assets-07-recall-the-human-rules`]
+75. **A recall is closed with one short line** before the new lesson ("That's what we know. Now, on to something new."), said once. [`shape-node-04-islands-and-bridges`]
+76. **A bar-model recall can carry the new model.** Keep it on top and map it onto the new one (each whole onto 0 to 1, each piece onto one division) until the idea is registered. [`shape-arc-06-recall-by-need`, `applet-design-17-model-works-the-maths`]
+
+One model, carried through
+
+77. **The model persists.** The sweet box stays the sweet box across the clue, the trap and the statement: same art, same parts, changed only by moves. Never a grey bar standing in for it. [`shape-arc-09-anchor-specimens`, `applet-play-21-one-board-no-cut`]
+78. **Objects, not numerals.** An opened part shows its 12 sweets; tapped parts fill with sweets in the same arrangement. A "12" tile inside a part says the same thing twice and turns the model into labels.
+79. **The part's facts sit at the part, the whole's question across the whole.** 1/4 beside the open part, "12 sweets" under it in its brace, "Total = ?" in a brace across all parts. Place tells part from whole. [`applet-design-01-one-claim-one-focal`]
+80. **Say a distance travelled as a span,** not with an object that means something else: dashed lines under the road with "120 km" between them, never a milestone (which reads as distance still to go).
+
+The working comes from the model
+
+81. **Sentences are built from the model's own labels.** "1/4 of Total = 12 sweets" is made of copies that travel down from the part label, the total brace and the count; the originals stay. [`applet-play-10-animation-is-maths`; IR12]
+82. **A line of working grows from the line above.** Copy the line down and move the term: 1/3 glides across the equals sign and its × turns to ÷. Never pop the new line in finished. Do it the same way in every problem. [IR12, `applet-play-10-animation-is-maths`]
+83. **The reciprocal happens to the term itself.** Highlight "÷ 3/8", lift a copy, flip it to 8/3 as its ÷ turns to ×, settle it into the next line. No side window or card showing "3/8 → 8/3". [`applet-play-10-animation-is-maths`]
+84. **The answer travels back to the model.** The found value is lifted from the working into the model's question ("Total time to fill = 1 3/7 hours", "Total number of sweets = 12 × 4 = 48 sweets"), not written as a second total elsewhere. [IR23]
+85. **A check substitutes and is judged.** The found value moves into the math sentence in place of the unknown, and the sentence takes Content Canvas's correct state when Max says it holds. [Choreography "Check"; Content Canvas 06 States]
+86. **Highlights land on the voice cue,** one at a time, gold, released when Max moves on: "of" as Max says "of", the part as he says "one part". [`applet-play-11-voice-is-the-clock`; Choreography "Explain with highlights"]
+
+Layout and Content Canvas as it is
+
+87. **Context on top, working below, question and options in the footer, all on the centre line.** Explanation text and calculations sit on the room, not in a card or container, unless a part of them is highlighted. A working panel that is its own detour may take the light violet surface. [Content Canvas 2.5 zones and skeletons]
+88. **Use the components as they are.** Answer options in Content Canvas's own style (no applet override of `.cc-choice`), a judged claim in the standard judged state (border, badge), a time or quantity bar as `fraction · bar` with solid part lines and one fill. Alternating tints suggest the parts differ. [`applet-canvas-03-components-not-markup`]
+89. **A vault is a picture with short pills, not paragraphs.** The model, with one phrase per step lighting its part, and the one line to keep. [`applet-trope-02-placement`]
+
+Words, taps and endings
+
+90. **No tap whose answer is already on the board.** After the child has watched ÷ 1/4 flip into × 4/1, "12 ÷ 1/4 is the same as what?" adds a tap and no decision; rewrite the statement with Max's explanation instead. Spark's turn-around is one sentence; the teaching stays with Max. [`applet-design-12-interaction-earns-its-place`, `voice-max-04-the-one-voice`]
+91. **Close the story and introduce people before naming them.** The bus drives on and the flags go up when 360 km is found; a hand-off never names someone the child has not met ("Tap to continue", not "to find Aarav's earnings"). [`shape-node-04-islands-and-bridges`, `voice-cpa-05-nothing-assumes-competence`]
+
 ### Where the config answers are
 
 Re-trace these on uat-new before citing them.
@@ -205,7 +246,9 @@ Re-trace these on uat-new before citing them.
 
 ## 4. The card
 
-Every card has: an id that stays stable, beat and time, a title, what Max says, the screenshot, why it seems wrong, a possible fix, the rule ids in full (`all-core-03`), and the proof.
+Every card has: an id that stays stable, the beat (and the time, in a walk), a title that is the fix in one sentence, the screenshot, **Today** (what plays now, with Max's lines quoted from the applet source), **Why it matters**, the **Fix** (move by move, each move tied to the line that starts it), the rule ids in full (`all-core-03`), and the proof.
+
+In a reviewer-led review (section 8) the card also has the reviewer's pointer word for word (`says`), with what each box and arrow on the screenshot asks for, and may have: a second image (`img2`, often the reviewer's sketch), a live model (`embed`, such as a content card), an **Override** note when the fix goes against a rule or a Content Canvas default (name it, and give a way that keeps to it), and the matching general pointer (`pointer`). Ids: H1, H2... for the reviewer's pointers, C1... for Claude's. Fields and an example: `page-template/cards.example.py`.
 
 Keep ids stable once comments exist, because threads anchor to them.
 
@@ -213,7 +256,15 @@ Keep ids stable once comments exist, because threads anchor to them.
 
 **Pass (lens):** child, cadence, config, trope, design, timing.
 
-**Bucket**, one or two per card, so every review sorts the same way: visual design (`vcd`: layout, grouping, motion, attention), UI (`ui`: controls, states, feedback, timing), content and story (`content`: words, voice, terms, flow, characters).
+**Tags**, one or more per card, so every review sorts the same way (the reviewer's three, from 2026-11-25):
+
+| Tag | Key | Covers |
+|---|---|---|
+| VCC | `vcc` | Visual content communication: how the board shows and moves the idea, in step with the voice. Zones and layout, grouping, highlights, choreography, persistent models, what carries across a segue. |
+| Design system | `ds` | Content Canvas components, states, tokens and layout rules: options, judged states, fraction bars, surfaces and cards, colour roles, attention. |
+| Story/pedagogy | `story` | What is said and taught, in what order: words, voice, Max and Spark, recalls, questions and taps, flow, hand-offs, story closure. |
+
+Reviews built before 2026-12-08 used visual design (`vcd`), UI (`ui`) and content and story (`content`); the builder reads them as VCC, design system and story/pedagogy.
 
 **Source**, when the review is merged with a human reviewer's play: found by both, reviewer, or Claude. Keep the reviewer's pointer word for word on the card (`says`).
 
@@ -234,7 +285,9 @@ Keep ids stable once comments exist, because threads anchor to them.
 
 ## 5. The outputs
 
-**Private artifact page, in this order:**
+**A reviewer-led review** (section 8) has its own page, `page-template/body.reviewer.html`: the build under review, the short version with its themes and counts by tag and source, where to start in fix order with the open questions, the tags, then the cards. The builder also writes the same review as Markdown (`<round>.md`) and an artifact copy (`review.artifact.html`).
+
+**Private artifact page for a walk review, in this order:**
 
 1. The short version: blockers or none, the main problem in two sentences, counts.
 2. Where to start, in fix order.
@@ -405,6 +458,45 @@ Run three walks: main, wrong and idle, then short probes for specific claims. A 
 
 The 31 notes from the first review are in `review/G05C02ST4J1_v66/page/comments-extract-for-other-reviews.md`, with the traced field names. Section 3 folds them in.
 
+### A reviewer's plays (December 2026)
+
+46 pointers over three rounds (G07P1C08ST5J1 twice, G05C02ST5J2), sent as annotated screenshots and sketches, folded into section 3 as items 72 to 91. A few in the reviewer's words:
+
+| Where | Pointer |
+|---|---|
+| G07P1C08ST5J1 1.3 | "Recall segment it can be generalised, It need not be specific to nisha's case." "The tone of the narration can be like 'we know that' as it is recall" |
+| G07P1C08ST5J1 1.6 | "Form this sentence by bringing together copies from the labels of the main sweet box visualisation" |
+| G07P1C08ST5J1 1.6 | "this is explanation text, need not be inside a card/container unless specific parts within it are highlighted" |
+| G07P1C08ST5J1 1.7 | "To show reciprocal do these in steps: 1. First highlight and make a copy of 1/4 with division symbol before it, 2. Flip it and change the sign to multiplication" |
+| G07P1C08ST5J1 2.1 | "Dont use milestone visual here, as it usually communicates distance to the destination and not distance travelled" |
+| G07P1C08ST5J1 3.1 | "Follow the same unfolding of the visual and solution as the previous question here" |
+| G07P1C08ST5J1 3.2 | "form the division in the time bar along with the division in the tank, use solid borders like the standard fraction bar model" |
+| G05C02ST5J2 2.4 | "Using this (the recall bar model) as the upper context, visualise the fraction on number line" |
+
 ### The original ask
 
 > walk this as a child who is getting into grade 5, both the speech flow and the corresponding visual flow. pay attention to whether anything is confusing / ambiguous, anything comes up that seems out of place, anything is a tad too redundant or, on the flip-side, a tad too tedious, anything that does not connect in a congruent learning flow, anything that could have ended as "sweet or oops" which is speaking too much right now. then run another pass with cadence to relay rules primarily around teaching flow and arc and max/spark voice, and pacing - where things need more time to register and where things are too slow for this age. then run another pass at the config code. record every finding that is a flag or almost flag as a visual screenshot with remarks, say in an html file or a doc. remarks - why things seem wrong and what a potential fix is.
+
+---
+
+## 8. Reviewer-led review
+
+The reviewer plays the build and sends pointers one at a time; Claude turns each into a card as it arrives, checks it against the journey and the law, and republishes the page. Claude does not walk the journey unless asked. This is how G07P1C08ST5J1 and G05C02ST5J2 were reviewed in November and December 2026.
+
+**Set up the round.**
+- Confirm the build being played: the live journey, or a throwaway ("dev version"). Search the CMS by title if a throwaway is named (`cms_get /v1/journey-composer?q=<key>`), and pull exactly that graph and its applets. Re-pull when its graph is saved again during the review, keep the earlier pull beside it, and say what changed.
+- One folder per round: `<journey>/review-notes/review-<date>/` with `cards/` (screenshots and sketches), `page/` (`cards.py`, `body.html` from `body.reviewer.html`, the builder's outputs) and `<round>.md`. A new round on a new build starts a new folder and a new page; never carry, merge or report on an earlier round's cards.
+- Publish the empty page at once, so the reviewer has the link.
+
+**For each pointer.**
+- Read every annotation, not only the text: a box marks the element meant, an arrow from an element to a place means move it there, a cross means remove, a box beside one row means one per row. List them before writing the card, and re-check the screenshot against the card after.
+- One card per issue. A screenshot with three asks makes three cards; one ask across several screens makes one card. When the reviewer says "adding to the previous pointer", amend that card (its `says`, fix and images), do not add one.
+- Find what plays today in the applet source and the graph of the build under review, and quote it. Where the applet restyles a component or breaks a rule, name the file and line.
+- Tag it (VCC, design system, story/pedagogy), set severity and status, and cite rules read fresh this session. If the fix goes against a rule or Content Canvas default, mark it Override.
+- When a later pointer contradicts an earlier card, follow the later one and say so on the card. When a number in a pointer looks like a slip (1/3 for 1/6), write the card with the likely number and ask.
+- Rebuild (`python3 build.py <round> "<title>"`) and republish to the same link. Reply with what the card says in a few lines.
+
+**When the reviewer says the review is complete.**
+- Write SHORT, THEMES, START and OPEN_QUESTIONS in `cards.py`, rebuild, republish. Give the Markdown file on request.
+- Sharing the page is the reviewer's, from its Share menu. The relay is updated only on the reviewer's go, in this order of preference: the Classroots Work dashboard's "Ask for changes" with a short summary and the link (drafted for the reviewer to paste); a `publish_status` note only when the dashboard cannot be used; a `team_note` on the chapter when the journey is already closed and the pointers are follow-ups. Hyphens only in anything relay-bound.
+- Add what recurs to the general pointers library, and to section 3 here.

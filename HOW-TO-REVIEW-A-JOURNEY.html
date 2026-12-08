@@ -112,6 +112,7 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <li><a href="#traps"><span>12</span>Traps in the mechanics</a></li>
 <li><a href="#cycles"><span>13</span>How the method grew</a></li>
 <li><a href="#prompt"><span>14</span>The seat prompt</a></li>
+<li><a href="#reviewer"><span>14b</span>Reviewer-led review</a></li>
 <li><a href="#kit"><span>15</span>What is in this kit</a></li>
 </ol></nav>
 <main>
@@ -119,6 +120,7 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <h1>How to review a journey</h1>
 <p>A field manual for walking a published journey as the child meets it, then reading it against the relay's law, its tropes and its config, and handing the owner a page they can act on.</p>
 <p>Distilled from four reviews and 56 of Aswin's comments and asks: G05C02ST4J1 (Divyanshu), G04C05ST1J1 (Kapil), G04C05ST1J4 (Krishna) and G04C05ST1J3 (Animesh), 4 to 6 November 2026. The law moves, so every rule id here is a pointer: read it fresh before you cite it.</p>
+<p>The reviewer-led review came in December 2026, from a reviewer playing G07P1C08ST5J1 (twice) and G05C02ST5J2 and sending 46 pointers as annotated screenshots and sketches: it has its own section and seat prompt (14b), and its tags (VCC, design system, story/pedagogy) now sort every card.</p>
 <p>The design and timing passes came on 24 November 2026, from a human reviewer's own play of G06C07ST3J1 (33 pointers) set beside this kit's review of the same journey: the two found almost entirely different things.</p>
 <div class="meta"><a class="chip-link" href="#prompt">Seat prompt, ready to copy</a><a class="chip-link" href="#kit">What is in this kit</a><span class="pill">4 reviews</span><span class="pill">56 reviewer comments</span><span class="pill">5 passes + tropes</span><span class="pill">Nothing written to the CMS or relay</span></div>
 </header>
@@ -368,6 +370,7 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <li>What is heard, the screenshot (two frames stacked when it is a before and after), why it seems wrong, one possible fix.</li>
 <li>The rule ids in full, checked against today's law, and the proof: frames, log lines, graph fields, ruling numbers.</li>
 <li>Severity: <span class="chip flag">flag</span> or <span class="chip near">near flag</span>.</li>
+<li>Tags, one or more: <span class="chip">VCC</span> how the board shows and moves the idea with the voice; <span class="chip">Design system</span> Content Canvas components, states and layout; <span class="chip">Story/pedagogy</span> words, voice, characters, questions and taps, flow.</li>
 </ul>
 <div class="legend"><span class="chip">Breach</span><span class="chip">Ruled, still bites</span><span class="chip">Config gap</span><span class="chip">No rule covers it</span><span class="chip">Aswin's direction</span><span class="chip">Unproven</span></div>
 <p class="foot">Tag each as a journey fix, a pattern (seen on another journey, a candidate only) or a law gap. Lens: child, cadence, config, trope.</p>
@@ -476,7 +479,7 @@ Ground rules
    - The trap comes before its evidence, and Spark owns the resolution.
    - Don&#x27;t flag video length alone, and don&#x27;t over-read.
    - Check every card against its frame, and every rule id against the law.
-   - Give every card a bucket: visual design, UI, or content and story.
+   - Give every card one or more tags: VCC, design system, or story/pedagogy.
 
 Output
 - One private artifact page. Its sections:
@@ -489,12 +492,65 @@ Output
   - tropes
   - words before they are taught
   - reduced flow
-  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, a status and a bucket
+  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, a status and its tags
   - what worked
   - what this could not see
 - One standalone file for the owner with no review notes.
 - If a human reviewer&#x27;s play is given to you, merge it: one card per issue, their pointer quoted on its card, the source (both, reviewer, Claude) on each card, and a section on how the two reviews saw it.
 - Done is the link, the file, and the top findings. Then read my comments on the page, never resolve them, and apply them.</pre></div>
+</section>
+<section id="reviewer"><h2><span class="n">14b</span>Reviewer-led review</h2>
+<p class="lede">The other way round: the reviewer plays the build and sends pointers one at a time, mostly annotated screenshots and sketches, and each becomes a card the moment it arrives. REVIEW-STANDARD.md section 8 has it in full; filter items 72 to 91 are what this reviewer kept coming back to.</p>
+<div class="two"><div>
+<h3>Each pointer</h3>
+<ul>
+<li><b>Read the shapes, not only the words.</b> A box marks the element, an arrow from it to a place means move it there, a cross means remove, a box beside one row means one per row. List them first; re-check the screenshot against the card after.</li>
+<li><b>One card per issue.</b> Three asks on one screenshot make three cards. "Adding to the previous pointer" amends that card.</li>
+<li><b>Today, from the source.</b> Quote what the build under review plays now, from its applet and graph, with file and line where an applet restyles a component.</li>
+<li><b>A fix the creator can build:</b> move by move, each on the line of Max's that starts it. Mark <b>Override</b> where it goes against a rule or a Content Canvas default.</li>
+<li><b>Rebuild and republish</b> to the same link after every pointer.</li>
+</ul></div><div>
+<h3>The round</h3>
+<ul>
+<li>Confirm the build being played (live or throwaway) and pull exactly that; re-pull when it is saved again.</li>
+<li>One folder and one page per round. Never carry an earlier round's cards into it.</li>
+<li>The summary, themes, where to start and open questions are written when the reviewer says the review is complete. The builder writes the Markdown copy too.</li>
+<li>Relay only on the reviewer's go: the dashboard's "Ask for changes" first, a team note if the journey is already closed.</li>
+</ul></div></div>
+<h3 style="margin-top:14px">What this reviewer looks at</h3>
+<ul>
+<li>Each problem opens as a scene Max builds while telling it; what to find on top, the clue as a fact; no printed question, step row or Given / To find.</li>
+<li>Recalls are generic, quick, in "we know that" voice, closed with one line before the new lesson.</li>
+<li>One persistent model, with objects not numerals; the working is built from the model's labels, each line from the one above; the answer travels back into the model, and the check is judged.</li>
+<li>Context on top, working below, question and options at the foot, on the centre line; no cards round explanation text; Content Canvas components as they are.</li>
+<li>No tap whose answer is already on the board; Spark in one sentence; stories closed; nobody named before they are met.</li>
+</ul>
+<div class="prompt-box"><button class="copy" type="button" id="copyBtn2">Copy prompt</button><pre id="promptText2">Review this journey with me. I play it and send pointers, one at a time; you turn each into a card.
+
+Journey: [key and title]
+Build I am playing: [the live journey, or the throwaway&#x27;s title or link]
+
+Ground rules
+- Prove, do not assume. Every card quotes what plays today from the applet source or the graph of the build I am playing.
+- Nothing goes to the CMS or the relay without my go. Copy law: hyphens only, never em or en dashes.
+- Each review round is its own page. Never carry, merge or report on an earlier round&#x27;s cards.
+
+1. Re-seat. Read the law fresh (RULES-AND-GUIDELINES, BUILD-GUIDE, Content Canvas) and check tool_versions.
+
+2. Set up the round, as in REVIEW-STANDARD.md section 8:
+   - find and pull exactly the build I am playing, its graph and every applet;
+   - make `review-notes/review-&lt;date&gt;/` with `cards/`, `page/cards.py` (from page-template/cards.example.py) and `page/body.html` (from page-template/body.reviewer.html);
+   - build and publish the empty page, and give me the link and the beats, so I can name where each pointer sits.
+
+3. For each pointer I send:
+   - read every annotation: a box marks the element, an arrow from an element to a place means move it there, a cross means remove it, a box beside one row means one per row. List them, and re-check my screenshot against the card when it is done;
+   - one card per issue. When I say &quot;adding to the previous pointer&quot;, amend that card instead;
+   - quote my words in `says`; write what plays today, why it matters, and the fix move by move, each move on the line of Max&#x27;s that starts it;
+   - tag it VCC, design system or story/pedagogy (one or more), set flag or near flag and the status, cite the rules by full id, and mark Override where the fix goes against a rule or Content Canvas default;
+   - if a pointer contradicts an earlier card, follow the later one and say so; if a number looks like a slip, write the likely one and ask;
+   - rebuild and republish to the same link, and tell me in a few lines what the card says.
+
+4. When I say the review is complete: write the short version, the themes, where to start and the open questions, rebuild, republish, and give me the Markdown on request. The relay is updated only on my go: draft the dashboard&#x27;s &quot;Ask for changes&quot; text for me first; a team note only if the journey is already closed.</pre></div>
 </section>
 <section id="kit"><h2><span class="n">15</span>What is in this kit</h2>
 <p class="lede">Everything this page describes, as files. Start with <code>README.md</code>: it covers setup, every walker flag and command, and how to read the TTS log.</p>
@@ -502,7 +558,8 @@ Output
 <tr><th>File</th><th>Use it for</th><th>Step</th></tr>
 <tr><td><code>HOW-TO-REVIEW-A-JOURNEY.html</code></td><td>This page.</td><td>All</td></tr>
 <tr><td><code>SEAT-PROMPT-REVIEW-A-JOURNEY.md</code></td><td>The one message that starts a seat on a review.</td><td>All</td></tr>
-<tr><td><code>REVIEW-STANDARD.md</code></td><td>The method in full, the child pass prompt, the filter with rule ids (design and timing items 44 to 71), and the reviewers' comments in their words.</td><td>All</td></tr>
+<tr><td><code>SEAT-PROMPT-REVIEWER-LED.md</code></td><td>The one message that starts a reviewer-led review.</td><td>14b</td></tr>
+<tr><td><code>REVIEW-STANDARD.md</code></td><td>The method in full, the child pass prompt, the filter with rule ids (design and timing items 44 to 71, the reviewer's items 72 to 91), section 8 on reviewer-led reviews, and the reviewers' comments in their words.</td><td>All</td></tr>
 <tr><td><code>README.md</code></td><td>Setup, commands, flags, the cmd.txt bridge calls, the TTS log, pitfalls.</td><td>3 to 9</td></tr>
 <tr><td><code>walk.mjs</code></td><td>Main, wrong-and-idle and probe walks on a share link: frames, walk.log with act-to-reply timing, net.log with every TTS line, and video with <code>--video</code>.</td><td>3</td></tr>
 <tr><td><code>timing.py</code></td><td>The timing pass: act to reply, vaults and snapshots left without a tap, seconds and acts per applet.</td><td>7c</td></tr>
@@ -510,6 +567,7 @@ Output
 <tr><td><code>child_packet.py</code></td><td>Contact sheets and a neutral timeline for the child pass subagent.</td><td>4</td></tr>
 <tr><td><code>quad.py</code>, <code>pair.py</code></td><td>Four frames on one image to check a claim; two stacked frames for a card.</td><td>8</td></tr>
 <tr><td><code>page-template/</code></td><td><code>build.py</code> with <code>head.html</code> and <code>tail.html</code>: turns cards and sections into the private page and the owner's file, with working filters, and checks both for dashes and leaks.</td><td>9</td></tr>
+<tr><td><code>page-template/cards.example.py</code>, <code>body.reviewer.html</code></td><td>The reviewer-led card with every field, and the page body for a reviewer-led round.</td><td>14b</td></tr>
 <tr><td><code>example-review/</code></td><td>A small review folder the builder runs on: two cards, the sections, an owner.json. Copy its shape.</td><td>9</td></tr>
 <tr><td><code>worked-example/</code></td><td>The finished owner file for G04C05ST1J3: 16 cards and every section, as a reviewer hands it over.</td><td>9</td></tr>
 </table></div>
@@ -517,11 +575,11 @@ Output
 </main>
 </div>
 <script>
-(function(){var b=document.getElementById('copyBtn'),t=document.getElementById('promptText');
+[['copyBtn','promptText'],['copyBtn2','promptText2']].forEach(function(ids){var b=document.getElementById(ids[0]),t=document.getElementById(ids[1]);if(!b||!t)return;
 b.addEventListener('click',function(){var txt=t.textContent;
  function done(m){b.textContent=m;setTimeout(function(){b.textContent='Copy prompt'},1800)}
  function fallback(){var r=document.createRange();r.selectNodeContents(t);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);done('Selected, press Ctrl or Cmd + C')}
- try{navigator.clipboard.writeText(txt).then(function(){done('Copied')},fallback)}catch(e){fallback()}});})();
+ try{navigator.clipboard.writeText(txt).then(function(){done('Copied')},fallback)}catch(e){fallback()}});});
 </script>
 </body>
 </html>

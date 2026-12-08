@@ -5,7 +5,7 @@ Everything behind "How to review a journey", as used on G04C05ST1J3 (6 November 
 | File | What it is |
 |---|---|
 | `HOW-TO-REVIEW-A-JOURNEY.html` | The method on one page: steps, timings, what jumps out, the filter, lines that work, the seat prompt. |
-| `page-template/` | `build.py`, `head.html`, `tail.html`: builds the private review page and the owner's file (section 7 below). |
+| `page-template/` | `build.py`, `head.html`, `tail.html`: builds the private review page, its Markdown copy and the owner's file (section 7 below). `cards.example.py` and `body.reviewer.html` start a reviewer-led round (section 8). |
 | `example-review/` | A small review folder the builder runs on. Copy its shape. |
 | `worked-example/` | The finished owner file for G04C05ST1J3. |
 | `walk.mjs` | The walker. It plays a share link in a headless browser, muted, and drives each applet through its bridge. It takes frames, logs every line, logs every TTS request (the record of what was spoken), times each act to the reply, and can record video. |
@@ -14,7 +14,8 @@ Everything behind "How to review a journey", as used on G04C05ST1J3 (6 November 
 | `quad.py`, `pair.py` | Four frames on one image, for checking; two frames stacked, for a card. |
 | `examples/` | The wrong-answer and idle maps from G04C05ST1J3. |
 | `REVIEW-STANDARD.md` | The method, the filter, and Aswin's comments in his own words. |
-| `SEAT-PROMPT-REVIEW-A-JOURNEY.md` | The one-message seat prompt. |
+| `SEAT-PROMPT-REVIEW-A-JOURNEY.md` | The one-message seat prompt for a walk review. |
+| `SEAT-PROMPT-REVIEWER-LED.md` | The one-message seat prompt for a reviewer-led review: the reviewer plays, each pointer becomes a card. |
 
 ## Setup
 
@@ -150,8 +151,8 @@ Lay out a review folder like `example-review/`:
 | Path | What goes there |
 |---|---|
 | `cards/` | Card images, made with `pair.py` or copied from `frames/` |
-| `page/findings.py` | `C = [ {card}, ... ]`. The fields are listed at the top of the example. Optional: `buckets` (`vcd`, `ui`, `content`), `src` (`both`, `human`, `claude`) and `says` (a human reviewer's pointer, word for word); the page adds their filters when any card uses them. |
-| `page/body.html` | The page sections, in the order the standard gives. `%%FLAGS%%`, `%%NEAR%%` and the other counts are filled in for you, and `%%WRONG%%` is where `sections.html` goes. |
+| `page/cards.py` | `C = [ {card}, ... ]`, and for a reviewer-led round `SHORT`, `THEMES`, `START`, `OPEN_QUESTIONS` and `ORDER`. Every field is described in `page-template/cards.example.py`. Tags: `buckets`, one or more of `vcc` (VCC), `ds` (design system) and `story` (story/pedagogy); the old `vcd`, `ui` and `content` still read. Older reviews name the file `findings.py`, and the builder reads that when there is no `cards.py`. |
+| `page/body.html` | The page sections, in the order the standard gives. `%%FLAGS%%`, `%%NEAR%%` and the other counts are filled in for you, `%%WRONG%%` is where `sections.html` goes, and `%%SHORT%%`, `%%THEMES%%`, `%%START%%`, `%%OPENQ%%` and `%%TABLE%%` come from `cards.py`. A reviewer-led round starts from `page-template/body.reviewer.html`. |
 | `page/sections.html` | Wrong answers and idle, tropes one by one, words before they are taught, and the reduced flow. |
 | `page/owner.json` | The owner file's name, the wording swaps that speak to the owner as "you", and the words that must not leak. |
 
@@ -159,7 +160,20 @@ Lay out a review folder like `example-review/`:
 python3 page-template/build.py example-review "G04C05ST1J3 Unit fractions: review"
 ```
 
-This writes `page/review.html`, to publish as a private artifact, and the owner's file. It prints the card counts and any dashes or leaks it finds. The filters hide cards (`.card[hidden]{display:none}` is in `head.html`). `worked-example/` shows what a finished owner file looks like.
+This writes `page/review.html` (a whole page), `page/review.artifact.html` (the same page for an Artifact, without its own doctype and head), `<folder>.md` (the same review as Markdown, images linked from `cards/`) and the owner's file. It prints the card counts and any dashes or leaks it finds. The filters hide cards (`.card[hidden]{display:none}` is in `head.html`). `worked-example/` shows what a finished owner file looks like.
+
+## 8. A reviewer-led review
+
+The reviewer plays the build and sends pointers; each becomes a card as it arrives (REVIEW-STANDARD.md section 8, seat prompt `SEAT-PROMPT-REVIEWER-LED.md`).
+
+```
+mkdir -p <journey>/review-notes/review-<date>/{cards,page}
+cp page-template/cards.example.py <round>/page/cards.py        # empty C, keep the field notes
+cp page-template/body.reviewer.html <round>/page/body.html     # fill in the build under review
+python3 page-template/build.py <round> "<KEY> <Title>: review"
+```
+
+Publish `page/review.artifact.html` and republish the same file after every pointer, so the link stays. Save each screenshot or sketch the reviewer sends into `cards/` and point `img` (and `img2`) at it. When the reviewer says the review is complete, fill `SHORT`, `THEMES`, `START` and `OPEN_QUESTIONS` and build once more.
 
 ## Pitfalls
 

@@ -50,7 +50,7 @@ Ground rules
    - The trap comes before its evidence, and Spark owns the resolution.
    - Don't flag video length alone, and don't over-read.
    - Check every card against its frame, and every rule id against the law.
-   - Give every card a bucket: visual design, UI, or content and story.
+   - Give every card one or more tags: VCC, design system, or story/pedagogy.
 
 Output
 - One private artifact page. Its sections:
@@ -63,9 +63,10 @@ Output
   - tropes
   - words before they are taught
   - reduced flow
-  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, a status and a bucket
+  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, a status and its tags
   - what worked
   - what this could not see
 - One standalone file for the owner with no review notes.
 - If a human reviewer's play is given to you, merge it: one card per issue, their pointer quoted on its card, the source (both, reviewer, Claude) on each card, and a section on how the two reviews saw it.
 - Done is the link, the file, and the top findings. Then read my comments on the page, never resolve them, and apply them.
+- If I would rather play it myself and send pointers, use SEAT-PROMPT-REVIEWER-LED.md instead.
