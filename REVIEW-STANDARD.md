@@ -4,11 +4,13 @@
 
 Built from two runs on 2026-11-04 and 05: G05C02ST4J1 (owner Divyanshu, 39 comments from Aswin) and G04C05ST1J1 (owner Kapil, 8 comments, after the first set was applied).
 
-Sections 1 and 2 are prompts to paste. Section 3 is the filter every finding goes through. Sections 4 to 6 are the output and the mechanics. Section 7 holds Aswin's comments in his own words.
+Sections 1 and 2 are prompts to paste. Section 3 is the filter every finding goes through. Sections 4 to 6 are the output and the mechanics. Section 7 holds the reviewers' comments in their own words: Aswin's on four journeys, and a human reviewer's document on G06C07ST3J1.
 
 These are calls made on two journeys, so check each against the journey under review. Rules are read fresh each time, never from this file.
 
 **Re-seat, 2026-11-06.** The law dated 2026-11-05 took in most of section 3. Where a filter item now has a rule, its id is given in brackets, and a finding against it is a Breach, not "Aswin's direction". Re-read each of those ids with `get_doc` before citing it.
+
+**Design and timing, 2026-11-24.** G06C07ST3J1 was reviewed twice: by Claude with this kit, and by a human reviewer in their own play, with a review document of 33 pointers. The two found almost entirely different things. Of the human's 24 visual-design and UI findings, Claude's walk found one; of Claude's 18 content and story findings, the human found eight. The walk could not see motion, easing, reveal order or component states, and had no threshold for a slow reply. So this standard adds a design pass and a timing pass (sections 1, 3 and 6), probes that leave the planned roads, and a bucket on every card. Many of the new filter items have no rule yet: a finding against one is "Reviewer's direction" or "No rule covers it" until the law takes it in.
 
 ---
 
@@ -28,7 +30,7 @@ journey_status, allocations and feedback_list for that key. Find the owner's rul
 Read the KG objective and the book pages for it. Read the rules fresh with get_doc.
 Nothing goes to the CMS or the relay, and nothing goes to seat_feedback without my OK.
 
-Walk it three ways, and follow review/standard/REVIEW-STANDARD.md:
+Walk it three ways, then read it two more ways, and follow REVIEW-STANDARD.md:
 
 1. As a child in that grade, speech flow and visual flow together. Look for anything
    confusing or ambiguous, anything out of place, anything redundant or tedious, anything
@@ -39,6 +41,13 @@ Walk it three ways, and follow review/standard/REVIEW-STANDARD.md:
    where things need more time to register, and where they are too slow for this age.
 
 3. The config: the journey graph and the applets.
+
+4. Design: each board as a designed surface. Where things sit (header, main area, footer), the
+   state of every card and slot, sizes that hold, the order things appear in, how attention is
+   drawn, and what carries from one board to the next. Use the walk video, not only stills.
+
+5. Timing: seconds from each child act to Max's reply, whether the board is complete before the
+   voice starts, and whether the journey moves on by itself after a vault or snapshot.
 
 Run every finding through the filter in section 3 before it goes on the page.
 
@@ -144,6 +153,39 @@ Say exactly which time ranges you saw closely, skimmed, or read only as text.
 43. **Tropes, one by one.** List every trope instance: placement, branded line as written (tropes.js `brandedLine`), the setup line around it, and the keep-in-mind line after a snapshot or vault. Reworded or extended branded lines are findings; a missing math-trap card is not, when Max's question and Spark's claim carry the trap. [`applet-trope-02`, `applet-trope-07`] (Aswin, 2026-11-06: "note for trope use too")
 36. **A cut sheet told to fold:** join the parts back with no split, or use a fresh sheet.
 
+### Design and timing (from G06C07ST3J1, 2026-11-24)
+
+These came from a human reviewer's own play. Each is a direction until the law or Content Canvas takes it in; cite the nearest rule where one exists.
+
+44. **One layout for every board.** Header: the title, the context, the question or the concluding idea. Main area: the key visual, including text used as a visual (a definition, a rule). Footer: conversational and instructional text. A rule or conclusion never sits in the instruction band. [nearest: `applet-canvas-02`; tension with `applet-play-20`, which keeps the question off the board]
+45. **Build the board with the voice.** Count the beats of information in a line and give each its own highlight. "4/4 makes one whole. So, 7/4 is three quarters beyond 1." is two beats: light 0 to 1, then the three past 1. [`voice-max-02`]
+46. **Group parts under what they make.** Unit fractions sit close under their own circle; the whole and the part then slide down and meet as the mixed number.
+47. **Carry the object across a segue.** What the next question is about moves out of the last board (9/4 lifts out of the bin to the centre with Max's question, then rises to make room for Spark's circles). Never replace the board and leave a line pointing at nothing. [`applet-play-21`]
+48. **The board is complete before the voice.** Bring a setup in at once (cards with their bins, circles with their Check button); only labels arrive with their words. [`applet-pace-03` is the nearest]
+49. **Attention is a size pulse.** A target stays solid and grows and shrinks slightly; it never blinks out. No red rings for attention: red is the wrong colour. [`applet-canvas-10`, `applet-play-12`]
+50. **Cards have states.** Elevated when it can be moved, flat on the surface once placed or when it cannot be moved; a slot takes its card's shape and size. A sorting task uses cards, not option buttons. [`applet-play-12`]
+51. **Containers hold their size.** Bins and boxes are sized for the most they will hold and never grow as content goes in. [`applet-design-16`]
+52. **A wrong pick stays where it was tapped.** It turns red in place; only a right answer travels to the slot. A yes-or-no question is two choices, never a fill-in. [`applet-play-12`]
+53. **The child's own marks survive Check.** Never redraw the child's shading or placement with the applet's own picture when judging it.
+54. **A count that overshoots gets a reply.** Shading eleven quarters for nine is a wrong try like any other. [`voice-applet-04`]
+55. **Reply at the act.** Max's reply starts within about a second of the child's act; more than 2 seconds reads as no reply. Measure it (section 6). [`applet-play-26`]
+56. **Hold what is worth keeping.** After a vault or snapshot the beat waits for a tap; the worked example stays on screen into the child's turn; an instruction stays until the child's first act. [`applet-play-03`]
+57. **Characters stay for their idea.** Spark stays on stage from the claim to the resolution, and is introduced before the first claim. [`voice-spark-01`, `voice-cpa-10`; the on-stage part is a law gap]
+58. **No question for what is already known.** If the fraction has been named three times, do not ask "Which fraction is it?" on the way to the wholes. [`voice-applet-06`]
+59. **Goal rows are phrases, one per idea, with a breath between them** (about 1.5 to 2 seconds; the runner's pace is a platform setting).
+60. **One name for the blue button,** as the law words it, on every tap beat. [`applet-play-03`]
+61. **Recap rows say what the voice says**, in general terms, true on every road. [`shape-arc-03`]
+62. **Do-and-learn says nothing when the whole journey is doing.** Drop the trope rather than voice it. [`applet-trope-07` holds wherever a trope does play]
+63. **A word that points has its target lit.** When a line says "this", "there" or "right there", what it points at is on the board and highlighted as it is said. Spark's "It says nine right there" over nine circles with no 9 on them fails. [`voice-spark-01`; law gap]
+64. **A trope's badge lands with its idea.** The twist, snapshot or vault badge appears where that idea lands, not when the applet opens. The Math twist badge at 9.1 came before the twist. [`applet-trope-02`]
+65. **Max's bubble has a safe zone.** No board content sits where the caption bubble appears; a rule box half under the bubble is a layout fault, not a caption choice. [`applet-design-16`; Content Canvas gap]
+66. **The vault or snapshot shows the child's own case,** in the words that were spoken: never a new example or a new label at the moment of keeping. [`applet-trope-02`, `voice-cpa-02`]
+67. **Colour roles hold across applets.** Once a colour means something (orange the whole part, blue the fractional part), it means that in every applet of the journey, and red means only wrong. [`applet-visual-02`]
+68. **The child starts what they watch.** A fill or build the tutor runs while narrating starts on the child's tap, so the child causes the change they are told about. [`applet-play-23`]
+69. **After a video, a frame from it sits beside the journey's words.** The snapshot pairs the video's last frame with the journey's term, so the video's word (here "improper fraction") is mapped once and then dropped. [`shape-node-09`, `voice-cpa-02`]
+70. **The same choreography resolves the same idea.** A twist or a later case reuses the motion that taught the idea (9.4 reuses 4.2's circle fill), so the child recognises the move. Keep it through rework. [`applet-design-11`]
+71. **Judge motion from video, never one still.** A still can catch a transition half way; two first claims on G06C07ST3J1 (overlapping digits, circles "jumping") were frames caught mid-animation.
+
 ### Where the config answers are
 
 Re-trace these on uat-new before citing them.
@@ -169,6 +211,12 @@ Keep ids stable once comments exist, because threads anchor to them.
 
 **Severity:** flag, near flag.
 
+**Pass (lens):** child, cadence, config, trope, design, timing.
+
+**Bucket**, one or two per card, so every review sorts the same way: visual design (`vcd`: layout, grouping, motion, attention), UI (`ui`: controls, states, feedback, timing), content and story (`content`: words, voice, terms, flow, characters).
+
+**Source**, when the review is merged with a human reviewer's play: found by both, reviewer, or Claude. Keep the reviewer's pointer word for word on the card (`says`).
+
 **Status**, one per card:
 
 | Status | Means |
@@ -176,7 +224,7 @@ Keep ids stable once comments exist, because threads anchor to them.
 | Breach | Against a rule, with no ruling found in the relay logs |
 | Ruled, still bites a child | The owner ruled it, and it still hurts here |
 | Config gap | A field exists and is not set |
-| Aswin's direction | Follows the rule today, and Aswin wants it otherwise. Rare since 2026-11-05: most of his calls are now rules |
+| Reviewer's direction | Follows the rule today, or no rule reaches it, and the reviewer wants it otherwise. Most of Aswin's calls are now rules; the design and timing items (44 to 62) mostly are not |
 | No rule covers it | A real child problem the law does not reach |
 | Unproven | Seen once, or the cause is not traced |
 
@@ -200,6 +248,8 @@ Keep ids stable once comments exist, because threads anchor to them.
 10. What this could not see.
 
 **Standalone file for the owner:** one file with the images inside, in `review/packets-to-send/`, one per owner, never combined. Speak to the owner as "you". Remove review notes, other people's journeys, internal file paths and the comment history. Check it for leaks before sending. Artifact sharing stays with Aswin, from the page's Share menu.
+
+**When a human reviewer's play is merged in:** one page, one card per issue, the reviewer's pointer quoted on its card, every pointer checked against the walk where the walk can show it, and a short "how the two reviews saw it" section. Counts by bucket and source go in the short version, so each side's blind spots show.
 
 **Always state what was not covered:**
 
@@ -234,6 +284,17 @@ Key the wrong and idle maps by beat and step (`3.1:r1`), because step ids repeat
 
 Run three walks: main, wrong and idle, then short probes for specific claims. A whole walk takes 11 to 17 minutes. Two walks can run at once, but not their fast skips: TTS is limited to 60 a minute.
 
+**Video.** `--video` records the whole walk as webm in `<out-dir>/video`. It is the proof for the design pass: blinks, jumps, reveal order and easing do not show in stills.
+
+**Timing.** The walker logs `REPLY <s>s after <act>` at the first new line after each child act, and `SLOW` past `--slow` seconds (default 2). `python3 timing.py <walk-folder>` turns a walk log into three tables: act to reply, vaults and snapshots the journey left without a tap, and seconds and acts per applet. On G06C07ST3J1 the median reply was 4 seconds, up to 7 inside applets and 13 after a chip; 4.4 answered in 1 to 2, so it can be done.
+
+**Leave the planned roads.** The wrong map misses each gate the same way. Also try, with `cmd.txt` or the wrong map:
+- over-fill or over-shade wherever the child builds a count, then press Check;
+- a wrong tap on every choice, watching where the wrong option travels;
+- a right answer built in an unusual way (the last quarter shaded somewhere else), watching whether the board keeps it.
+
+**Answers through `auto()`.** journey-kit minis give each step's right move through `auto()`, not `expected()`. The walker reads both; without it every gate waits out the hand-off and the main walk becomes an idle walk.
+
 **Proof.**
 
 - `net.log` holds every TTS text and audio size. It is the authority on what was spoken, because the walk log can miss a repeated line.
@@ -248,7 +309,7 @@ Run three walks: main, wrong and idle, then short probes for specific claims. A 
 
 ---
 
-## 7. Aswin's comments, in his words
+## 7. Reviewers' comments, in their words
 
 ### On G05C02ST4J1
 
@@ -320,6 +381,25 @@ Run three walks: main, wrong and idle, then short probes for specific claims. A 
 - "watch for - spark acknowledging resolution from max and user"
 - "and using terms before they are taught"
 - "also, look for how the journey flow can be 'reduced' as there is some redundancy"
+
+### A human reviewer's play of G06C07ST3J1 (review document, 2026-11-24)
+
+33 pointers with 19 screenshots, folded into section 3 as items 44 to 62. A few in the reviewer's words:
+
+| Where | Pointer |
+|---|---|
+| Every board | "The layout needs a simple broad structure for what kind of visual element appears where." Header for titles, context and intent; main area for the key visual; footer for conversational and instructional text |
+| 2.1 dot | "Keep its opacity solid throughout, Only grow and shrink it slightly harmonically" |
+| 2.1 after 7/4 | "Identify how many beats of info happens in dialogue and highlight the visuals accordingly for it" |
+| 2.1 read | "When tapped on wrong, Let only the buttons become red and they need not move to the position" |
+| 2.1 sort | "the whole drag and drop setup can appear together at once instead of sequential reveal"; "it needs to have card in three states" |
+| 2.1 bins | "Keep the containers fixed sizes throughout" |
+| Snapshot to 4.1 | "Separate out only 9/4 and retain it at the center as a part of a question text as max asks questions. When spark enters ... Let the 9/4 fraction move up" |
+| Spark | "Spark stays through out the context until there is a resolution to misconception" |
+| After an act | "Dialogue after a user action currently takes a long delay, It needs to be quicker" |
+| 4.4 | "When i shade the quarters like this below, it needs to give a feedback about wrong count of shades" |
+| Vault | "Math vault to next node should not be automatic" |
+| 9.4 | "It is not a fill in the blank question, it is a yes or no question" |
 
 ### The notes passed between the sessions
 

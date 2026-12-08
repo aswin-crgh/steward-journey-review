@@ -1,7 +1,8 @@
 # Example cards, from the G04C05ST1J3 review. One card per finding; ids stay stable once comments exist.
 # Fields: id, sev (flag | near), beat, t, img (path from the review folder) or code (text instead of a picture),
-# lens (child | cadence | config | trope), status (breach | ruled | config | direction | norule | unproven),
+# lens (child | cadence | config | trope | design | timing), status (breach | ruled | config | direction | norule | unproven),
 # tag (journey | pattern | law), title, hears, why, fix, rules (full ids, checked against the law), prov (the proof).
+# Optional: buckets (list of vcd | ui | content), src (both | human | claude) and says (a human reviewer's pointer, verbatim).
 C = [{'id': 'J1',
   'sev': 'flag',
   'beat': '5.1 to 5.3',

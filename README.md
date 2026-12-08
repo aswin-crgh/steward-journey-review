@@ -8,7 +8,8 @@ Everything behind "How to review a journey", as used on G04C05ST1J3 (6 November 
 | `page-template/` | `build.py`, `head.html`, `tail.html`: builds the private review page and the owner's file (section 7 below). |
 | `example-review/` | A small review folder the builder runs on. Copy its shape. |
 | `worked-example/` | The finished owner file for G04C05ST1J3. |
-| `walk.mjs` | The walker. It plays a share link in a headless browser, muted, and drives each applet through its bridge. It takes frames, logs every line, and logs every TTS request (the record of what was spoken). |
+| `walk.mjs` | The walker. It plays a share link in a headless browser, muted, and drives each applet through its bridge. It takes frames, logs every line, logs every TTS request (the record of what was spoken), times each act to the reply, and can record video. |
+| `timing.py` | The timing pass: act-to-reply delays, vaults and snapshots left without a tap, and seconds and acts per applet, from a walk log. |
 | `child_packet.py` | Contact sheets of 6 frames, labelled by time only, plus a neutral timeline, for the child pass. |
 | `quad.py`, `pair.py` | Four frames on one image, for checking; two frames stacked, for a card. |
 | `examples/` | The wrong-answer and idle maps from G04C05ST1J3. |
@@ -49,7 +50,8 @@ Each run folder gets:
 | File | What it holds |
 |---|---|
 | `frames/` | A PNG every `--every` seconds (default 5), on every new line and on every applet step. Each name starts with the time, as in `0459s-157-quiz-...png`. |
-| `walk.log` | Every line shown, every act, every state change, every stall (`BLOCK?`), every console error. It drops a line repeated in a row. |
+| `walk.log` | Every line shown, every act, every state change, every stall (`BLOCK?`), every console error. It drops a line repeated in a row. After each child act, `REPLY` gives the seconds to the next new line, marked `SLOW` past `--slow`. |
+| `video/` | With `--video`, the whole walk as webm. The proof for the design pass. |
 | `net.log` | Every POST, including each `/voice/tts` request with its text and voice id, and each audio reply with its size. **This is the record of what was spoken.** It keeps repeats and shows silence where nothing was said. |
 
 Flags:
@@ -63,10 +65,14 @@ Flags:
 | `--idle <file>` | Hold a gate untouched for N seconds (`{"5.4:lay": 170}`) to hear the hint, the nudges and the hand-off. |
 | `--skip-to <beat>` | Jump ahead with the Next arrow to an applet beat (`--skip-to 7.1`), a quiz beat (`--skip-to 6.1`), or the first quiz (`--skip-to quiz`). Use it for probes and after a dropped connection. Skipping uses TTS fast, so avoid running two skips at once. |
 | `--max-min 40` | Stop after this many minutes. |
+| `--video` | Record the walk as video in `<out-dir>/video`. |
+| `--slow 2` | Seconds after which a reply is marked `SLOW` in `walk.log`. |
 
 In the wrong map, the step ids, actions and arguments come from each applet's `app.js`. Look for the `{ id: '<step>', kind: 'gesture', action: '<act>' ... }` entries and their `expected()` answer.
 
 The quiz screen changed on 6 November (lettered option buttons, a calculator, Previous and Next question). This walker handles it. It answers the first item of each quiz wrong on purpose and the rest right.
+
+journey-kit minis give each step's right move through `auto()`, not `expected()`. The walker reads both (fixed 2026-11-24 on G06C07ST3J1); an older walker on such an applet waits out every hand-off. The end screen now says "Module Complete!" with a rewards panel; the walker stops on the rewards panel, since a mid-journey recap can also say "Module complete!".
 
 ## 3. Drive it by hand: cmd.txt
 
@@ -100,6 +106,18 @@ until grep -q "CHIPS.*agree with Spark" play-wrong/walk.log; do sleep 2; done; s
 echo "chip I agree with Spark" > play-wrong/cmd.txt
 ```
 
+## 3b. Timing pass
+
+```
+python3 timing.py play --slow 2 --hold 4
+```
+
+It prints three markdown tables: each act with the seconds to the reply (`SLOW` past `--slow`), each vault, snapshot or closing step that the journey left with no Next tap, and each applet's seconds and child acts. Older logs without `REPLY` lines work too.
+
+## 3c. Leave the planned roads
+
+The wrong map misses each gate the same way. Also probe, with `cmd.txt` or a wrong map: over-fill or over-shade where a count is built, then Check; a wrong tap on every choice, watching where the option travels; a right answer built in an unusual way, watching whether the board keeps it.
+
 ## 4. Read what was spoken
 
 ```
@@ -132,7 +150,7 @@ Lay out a review folder like `example-review/`:
 | Path | What goes there |
 |---|---|
 | `cards/` | Card images, made with `pair.py` or copied from `frames/` |
-| `page/findings.py` | `C = [ {card}, ... ]`. The fields are listed at the top of the example. |
+| `page/findings.py` | `C = [ {card}, ... ]`. The fields are listed at the top of the example. Optional: `buckets` (`vcd`, `ui`, `content`), `src` (`both`, `human`, `claude`) and `says` (a human reviewer's pointer, word for word); the page adds their filters when any card uses them. |
 | `page/body.html` | The page sections, in the order the standard gives. `%%FLAGS%%`, `%%NEAR%%` and the other counts are filled in for you, and `%%WRONG%%` is where `sections.html` goes. |
 | `page/sections.html` | Wrong answers and idle, tropes one by one, words before they are taught, and the reduced flow. |
 | `page/owner.json` | The owner file's name, the wording swaps that speak to the owner as "you", and the words that must not leak. |
@@ -149,6 +167,7 @@ This writes `page/review.html`, to publish as a private artifact, and the owner'
 - If a walk loops on a screen, stop it and probe with `--skip-to`. Do not wait out `--max-min`.
 - Check every child-pass claim against its frame. The timeline can carry hidden page text, and a blank board can be an applet still loading.
 - Check every rule id against the law you fetched before publishing.
+- Watch the walk video, or a short clip, before calling a motion or reveal finding: stills catch transitions mid-way (two of G06C07ST3J1's first claims were frames caught mid-animation).
 - If the page has filters, make sure they hide cards: `.card[hidden]{display:none}`.
 
 ## Contributing (stewards)

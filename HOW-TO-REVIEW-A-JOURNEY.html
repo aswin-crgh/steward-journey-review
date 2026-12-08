@@ -103,6 +103,8 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <li><a href="#cadence"><span>05</span>Cadence pass</a></li>
 <li><a href="#tropes"><span>06</span>Trope pass</a></li>
 <li><a href="#config"><span>07</span>Config pass: what jumps out</a></li>
+<li><a href="#design"><span>07b</span>Design pass</a></li>
+<li><a href="#timing"><span>07c</span>Timing pass</a></li>
 <li><a href="#filter"><span>08</span>The filter</a></li>
 <li><a href="#lines"><span>09</span>Lines that work</a></li>
 <li><a href="#cards"><span>10</span>Cards and the page</a></li>
@@ -117,7 +119,8 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <h1>How to review a journey</h1>
 <p>A field manual for walking a published journey as the child meets it, then reading it against the relay's law, its tropes and its config, and handing the owner a page they can act on.</p>
 <p>Distilled from four reviews and 56 of Aswin's comments and asks: G05C02ST4J1 (Divyanshu), G04C05ST1J1 (Kapil), G04C05ST1J4 (Krishna) and G04C05ST1J3 (Animesh), 4 to 6 November 2026. The law moves, so every rule id here is a pointer: read it fresh before you cite it.</p>
-<div class="meta"><a class="chip-link" href="#prompt">Seat prompt, ready to copy</a><a class="chip-link" href="#kit">What is in this kit</a><span class="pill">4 reviews</span><span class="pill">56 reviewer comments</span><span class="pill">3 passes + tropes</span><span class="pill">Nothing written to the CMS or relay</span></div>
+<p>The design and timing passes came on 24 November 2026, from a human reviewer's own play of G06C07ST3J1 (33 pointers) set beside this kit's review of the same journey: the two found almost entirely different things.</p>
+<div class="meta"><a class="chip-link" href="#prompt">Seat prompt, ready to copy</a><a class="chip-link" href="#kit">What is in this kit</a><span class="pill">4 reviews</span><span class="pill">56 reviewer comments</span><span class="pill">5 passes + tropes</span><span class="pill">Nothing written to the CMS or relay</span></div>
 </header>
 
 <section id="run"><h2><span class="n">01</span>The run at a glance</h2>
@@ -130,6 +133,8 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <div class="step"><span class="k">STEP 5</span><b>Cadence pass</b><small>Who acts when, time to the first real choice, pacing table, sweet-or-oops table, reduced flow.</small></div>
 <div class="step"><span class="k">STEP 6</span><b>Trope pass</b><small>Every trope instance: placement, branded line as written, setup line, keep-in-mind line.</small></div>
 <div class="step"><span class="k">STEP 7</span><b>Config pass</b><small>The graph and applet fields behind each finding. Trace to a field before calling anything platform.</small></div>
+<div class="step"><span class="k">STEP 7b</span><b>Design pass</b><small>Each board as a designed surface, from the walk video: zones, card and slot states, sizes that hold, reveal order, attention, what carries across a segue.</small></div>
+<div class="step"><span class="k">STEP 7c</span><b>Timing pass</b><small>timing.py on the main walk: act to reply over 2 seconds, vaults and snapshots left without a tap, seconds per applet.</small></div>
 <div class="step"><span class="k">STEP 8</span><b>Filter and verify</b><small>Every card through Aswin's calls; every card checked against its own frame; every rule id checked against the law.</small></div>
 <div class="step"><span class="k">STEP 9</span><b>Publish</b><small>A private page with filters, and a clean standalone file for the owner with no review notes.</small></div>
 <div class="step"><span class="k">STEP 10</span><b>Comments</b><small>Read every comment, never resolve; apply, republish, send a fresh file, fold the calls into the standard.</small></div>
@@ -258,6 +263,45 @@ blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted
 <tr><td><code>voice_id</code></td><td>One Max voice, one Spark voice. A mismatch is one "engg" line, not a card.</td><td>Possibly two Maxes</td></tr>
 </table></div>
 <p>Trace each finding to a field before calling it platform. Three things first filed as platform were config: spoken quiz feedback, tap to advance, the recap title.</p>
+</section>
+
+<section id="design"><h2><span class="n">07b</span>Design pass</h2>
+<p class="lede">Each board as a designed surface. Watch the walk video (<code>--video</code>), never one still: blinks, jumps, reveal order and easing do not show in stills. Most of these have no rule yet; cite the nearest one, or call it the reviewer's direction.</p>
+<div class="tw"><table>
+<tr><th>Check</th><th>What good looks like</th></tr>
+<tr><td>Zones</td><td>Header: the title, the context, the question or the concluding idea. Main area: the key visual, including a definition or rule set as a visual. Footer: conversational and instructional text. A conclusion never sits in the instruction band, or under Max's bubble.</td></tr>
+<tr><td>Board with the voice</td><td>Count the beats of information in each explaining line; each gets its own highlight, in turn.</td></tr>
+<tr><td>Grouping</td><td>Parts sit close under what they make (unit fractions under their circle), and slide together into the result.</td></tr>
+<tr><td>Carried object</td><td>The thing the next question is about moves out of the last board into the next, and stays where a line points at it. No line points at something that has gone.</td></tr>
+<tr><td>Complete before the voice</td><td>A setup comes in at once (cards with their bins); only labels arrive with their words.</td></tr>
+<tr><td>Attention</td><td>A target stays solid and pulses in size. No blink, no red ring.</td></tr>
+<tr><td>Cards and slots</td><td>Elevated while it can be moved, flat once placed; a slot is the shape and size of its card; sorting uses cards, not option buttons.</td></tr>
+<tr><td>Sizes that hold</td><td>Bins and boxes never grow as content goes in.</td></tr>
+<tr><td>Wrong picks</td><td>A wrong option turns red where it was tapped and never travels into the answer slot. A yes-or-no is two choices, not a fill-in.</td></tr>
+<tr><td>The child's marks</td><td>What the child shaded or placed is what is judged and kept.</td></tr>
+<tr><td>Characters</td><td>Spark stays on stage from the claim to the resolution, and is introduced first.</td></tr>
+<tr><td>Pointing words</td><td>"This", "there", "right there": the target is on the board and lit as it is said.</td></tr>
+<tr><td>Trope badges</td><td>The badge lands with its idea, not when the applet opens.</td></tr>
+<tr><td>Bubble safe zone</td><td>Nothing on the board sits where Max's bubble appears.</td></tr>
+<tr><td>What is kept</td><td>A vault or snapshot shows the child's own case, in the spoken words.</td></tr>
+<tr><td>Colour roles</td><td>A colour keeps its meaning in every applet; red means only wrong.</td></tr>
+<tr><td>Child starts the change</td><td>A fill or build narrated by Max starts on the child's tap.</td></tr>
+<tr><td>Video handoff</td><td>A frame from the video beside the journey's words, once.</td></tr>
+<tr><td>Same motion, same idea</td><td>A twist reuses the motion that taught the idea.</td></tr>
+</table></div>
+<p>Then leave the planned roads: over-fill where a count is built, a wrong tap on every choice, a right answer built an unusual way. Scripted right answers never find these.</p>
+</section>
+
+<section id="timing"><h2><span class="n">07c</span>Timing pass</h2>
+<p class="lede">The walker times every child act to the next line (<code>REPLY</code> in walk.log, <code>SLOW</code> past 2 seconds). <code>python3 timing.py play</code> turns it into tables.</p>
+<div class="tw"><table>
+<tr><th>Measure</th><th>What good looks like</th><th>Seen on G06C07ST3J1</th></tr>
+<tr><td>Act to reply</td><td>About a second. Over 2 reads as no reply</td><td>Median 4 s, up to 7 inside applets and 13 after a chip; 4.4 answered in 1 to 2</td></tr>
+<tr><td>After a vault or snapshot</td><td>The beat waits for a tap</td><td>2.1's snapshot and both vaults moved on by themselves</td></tr>
+<tr><td>Instruction on screen</td><td>Stays until the child's first act</td><td>Faded with the voice</td></tr>
+<tr><td>Worked example</td><td>Stays on screen into the child's turn</td><td>Cleared as "Your turn" began</td></tr>
+<tr><td>Goal rows</td><td>A breath of 1.5 to 2 seconds between rows</td><td>2 seconds back to back</td></tr>
+</table></div>
 </section>
 
 <section id="filter"><h2><span class="n">08</span>The filter</h2>
@@ -396,8 +440,9 @@ Ground rules
 
 3. Walk it on the share link, muted, with frames every few seconds:
    - a main walk at child pace;
-   - a wrong walk: miss every gate three times, pick the wrong Spark chip, hold one gate untouched for 170 seconds.
-   The TTS log is the record of what was spoken.
+   - a wrong walk: miss every gate three times, pick the wrong Spark chip, hold one gate untouched for 170 seconds;
+   - probes off the planned roads: over-fill wherever a count is built, a wrong tap on every choice, a right answer built an unusual way.
+   Run the main walk with --video. The TTS log is the record of what was spoken.
 
 4. Child pass. Give a fresh subagent only contact sheets and a neutral timeline (no rules, no config). It reads as a child of that grade and flags anything confusing, out of place, redundant, tedious or not connected, any word used before it is taught, and any reply that could have been &quot;sweet&quot; or &quot;oops&quot;.
 
@@ -413,7 +458,17 @@ Ground rules
    - the idle ladder;
    - whether Spark stays to own the resolution.
 
-8. Filter every finding:
+8. Design pass, from the video and the frames. For each board:
+   - where things sit: header (question, conclusion), main area (the key visual), footer (instructions);
+   - card and slot states: elevated to move, flat once placed, slot the shape and size of its card;
+   - containers that hold their size, and a setup that is complete before the voice;
+   - attention by a size pulse, never a blink or a red ring;
+   - what carries across each segue, and whether each character stays until their idea is settled;
+   - where a wrong pick goes, and whether the child&#x27;s own marks survive Check.
+
+9. Timing pass. Run timing.py on the main walk: act to reply (flag over 2 seconds), vaults and snapshots left without a tap, seconds and acts per applet.
+
+10. Filter every finding:
    - Lock one word from the book, then the KG.
    - The visual carries the idea: no saying it again.
    - Replies are a word or two (nice, good, sweet); a wrong reply reads like &quot;Not yet. Look at the bottom number.&quot;
@@ -421,6 +476,7 @@ Ground rules
    - The trap comes before its evidence, and Spark owns the resolution.
    - Don&#x27;t flag video length alone, and don&#x27;t over-read.
    - Check every card against its frame, and every rule id against the law.
+   - Give every card a bucket: visual design, UI, or content and story.
 
 Output
 - One private artifact page. Its sections:
@@ -433,10 +489,11 @@ Output
   - tropes
   - words before they are taught
   - reduced flow
-  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, and a status
+  - cards, with working filters: each card has a screenshot, what is heard, why it seems wrong, a possible fix, rule ids, proof, a flag or near flag, a status and a bucket
   - what worked
   - what this could not see
 - One standalone file for the owner with no review notes.
+- If a human reviewer&#x27;s play is given to you, merge it: one card per issue, their pointer quoted on its card, the source (both, reviewer, Claude) on each card, and a section on how the two reviews saw it.
 - Done is the link, the file, and the top findings. Then read my comments on the page, never resolve them, and apply them.</pre></div>
 </section>
 <section id="kit"><h2><span class="n">15</span>What is in this kit</h2>
@@ -445,9 +502,10 @@ Output
 <tr><th>File</th><th>Use it for</th><th>Step</th></tr>
 <tr><td><code>HOW-TO-REVIEW-A-JOURNEY.html</code></td><td>This page.</td><td>All</td></tr>
 <tr><td><code>SEAT-PROMPT-REVIEW-A-JOURNEY.md</code></td><td>The one message that starts a seat on a review.</td><td>All</td></tr>
-<tr><td><code>REVIEW-STANDARD.md</code></td><td>The method in full, the child pass prompt, the filter with rule ids, and Aswin's comments in his words.</td><td>All</td></tr>
+<tr><td><code>REVIEW-STANDARD.md</code></td><td>The method in full, the child pass prompt, the filter with rule ids (design and timing items 44 to 71), and the reviewers' comments in their words.</td><td>All</td></tr>
 <tr><td><code>README.md</code></td><td>Setup, commands, flags, the cmd.txt bridge calls, the TTS log, pitfalls.</td><td>3 to 9</td></tr>
-<tr><td><code>walk.mjs</code></td><td>Main, wrong-and-idle and probe walks on a share link: frames, walk.log, and net.log with every TTS line.</td><td>3</td></tr>
+<tr><td><code>walk.mjs</code></td><td>Main, wrong-and-idle and probe walks on a share link: frames, walk.log with act-to-reply timing, net.log with every TTS line, and video with <code>--video</code>.</td><td>3</td></tr>
+<tr><td><code>timing.py</code></td><td>The timing pass: act to reply, vaults and snapshots left without a tap, seconds and acts per applet.</td><td>7c</td></tr>
 <tr><td><code>examples/</code></td><td>Wrong-answer and idle maps from G04C05ST1J3, keyed <code>beat:step</code>.</td><td>3</td></tr>
 <tr><td><code>child_packet.py</code></td><td>Contact sheets and a neutral timeline for the child pass subagent.</td><td>4</td></tr>
 <tr><td><code>quad.py</code>, <code>pair.py</code></td><td>Four frames on one image to check a claim; two stacked frames for a card.</td><td>8</td></tr>

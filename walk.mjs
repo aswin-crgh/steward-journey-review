@@ -1,5 +1,5 @@
 // Student walk on the REAL UAT AI tutor (share link), in real time. Read-only on the CMS: it only plays.
-// Usage: node walk.mjs <share-link> <out-dir> [--graph live.json] [--max-min 40] [--chip-wait 8] [--wrong wrong.json] [--idle idle.json] [--skip-to <beat>|quiz]
+// Usage: node walk.mjs <share-link> <out-dir> [--graph live.json] [--max-min 40] [--chip-wait 8] [--wrong wrong.json] [--idle idle.json] [--skip-to <beat>|quiz] [--video] [--slow 2]
 // Needs Playwright: set RELAY_TOOLS_DIR to your relay tools folder (it holds mcp-review-edit with Playwright), or run from a folder with .tools/.
 // Logs every line, screen, console error and failed request; drives each applet through its bridge, as the
 // student would answer, tries one wrong answer where a step offers a choice, and flags anything that stalls.
@@ -18,14 +18,18 @@ if (!mm) { console.error('the first argument must be the journey share link'); p
 const id = mm[1], URLX = LINK.includes('lang=') ? LINK : LINK + (LINK.includes('?') ? '&' : '?') + 'lang=en';
 mkdirSync(`${OUT}/frames`, { recursive: true });
 const t0 = Date.now(), T = () => ((Date.now() - t0) / 1000).toFixed(0).padStart(5);
-const log = (k, m) => { const s = `${T()} ${k.padEnd(7)} ${m}`; appendFileSync(`${OUT}/walk.log`, s + '\n'); console.log(s); };
+// timing pass: every child act starts a clock that the next new line stops (REPLY, and SLOW past --slow seconds)
+const SLOWS = +(process.argv.includes('--slow') ? process.argv[process.argv.indexOf('--slow') + 1] : 2); let pendingAct = null;
+const log = (k, m) => { const s = `${T()} ${k.padEnd(7)} ${m}`; appendFileSync(`${OUT}/walk.log`, s + '\n'); console.log(s);
+  if (['DO', 'WRONG', 'PICK', 'TYPED'].includes(k) && !/E_BUSY|E_NO_TARGET|"ok":false/.test(m)) pendingAct = { t: Date.now(), what: `${k} ${String(m).slice(0, 60)}` }; };
 const GRAPH = arg('--graph', `${OUT}/../pull/live.json`); const J0 = JSON.parse(readFileSync(GRAPH, 'utf8')); const J = J0.data || J0;
 const beats = J.nodes.flatMap(n => n.subNodes.map(b => ({ ...b, node: n.nodeKey })));
 const simOf = u => (String(u || '').match(/([0-9a-f]{8}-[0-9a-f-]{27})/) || [])[1];
 const beatBySim = Object.fromEntries(beats.filter(b => b.type === 'mcpsim').map(b => [simOf(b.appletUrl), b]));
 
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+// --video records the whole walk as webm in <out-dir>/video (motion, easing and reveal order, which stills cannot show)
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...(process.argv.includes('--video') ? { recordVideo: { dir: `${OUT}/video`, size: { width: 1280, height: 800 } } } : {}) });
 const page = await ctx.newPage();
 const netlog = m => appendFileSync(`${OUT}/net.log`, `${T()} ${m}\n`);
 page.on('request', r => { const u = r.url(); if (r.method() !== 'GET' && !/analytics|sentry|posthog|clarity/.test(u)) netlog(`${r.method()} ${u.slice(0, 140)} ${String(r.postData() || '').slice(0, 400)}`); });
@@ -52,7 +56,10 @@ const appletState = async f => f.evaluate(() => {
   const d = A.describePage(), s = d.stateBySurface || {}, k = Object.keys(s)[0], x = s[k] || {};
   let life = null; try { life = A.state().lifecycle; } catch {}
   let exp = x.expected || null, q = null;
-  try { const st = window.MiniShell?.spec?.steps?.find(y => y.id === x.currentStep); if (!exp && st?.expected) exp = st.expected(); if (st?.question) q = { correct: st.question.correct, options: st.question.options?.map(o => o.id || o) }; } catch {}
+  try { const st = window.MiniShell?.spec?.steps?.find(y => y.id === x.currentStep); if (!exp && st?.expected) exp = st.expected();
+    // journey-kit minis give the right move through auto(), not expected(): use it as the expected action
+    if (!exp && st?.auto && (st.action || st.kind === 'chip')) { const a = st.auto() || {}; exp = { action: st.action || 'answerChip', args: a }; }
+    if (st?.question) q = { correct: st.question.correct, options: st.question.options?.map(o => o.id || o) }; } catch {}
   return { surface: k, step: x.currentStep, life, exp, q, n: (x.expectedActions || []).length, acts: (x.expectedActions || []).map(a => a.action || a.name || a), bridge: Object.keys(window.__appletBridge || {}).slice(0, 30) };
 }).catch(e => ({ err: e.message.slice(0, 120) }));
 
@@ -83,13 +90,15 @@ while (!stopNow && Date.now() - t0 < MAXMIN * 60000) {
   const text = await page.evaluate(() => document.body.innerText).catch(() => '');
   const nowLines = new Set(text.split('\n').map(s => s.trim()).filter(s => s.length > 3 && !/^\d+:\d+( \/ \d+:\d+)?$/.test(s)));
   let newLine = false;
-  for (const l of nowLines) if (!vis.has(l)) { lineCount[l] = (lineCount[l] || 0) + 1; log('LINE', (lineCount[l] > 1 ? `[x${lineCount[l]}] ` : '') + l); moved(); newLine = true; }
+  for (const l of nowLines) if (!vis.has(l)) { lineCount[l] = (lineCount[l] || 0) + 1; log('LINE', (lineCount[l] > 1 ? `[x${lineCount[l]}] ` : '') + l); moved(); newLine = true;
+    if (pendingAct && !/^(TRY SAYING|Submit|Next|Check)/i.test(l)) { const d = (Date.now() - pendingAct.t) / 1000; log('REPLY', `${d.toFixed(1)}s after ${pendingAct.what}${d > SLOWS ? ' SLOW' : ''}`); pendingAct = null; } }
   for (const l of vis) if (!nowLines.has(l)) log('OFF', l.slice(0, 70));
   vis = nowLines;
   if (newLine) await snap('line'); else if (Date.now() - lastSnap > EVERY) await snap('tick');
   
 
-  if (/Let's see where your journey continues/.test(text)) { log('END', 'Module complete screen'); await snap('module-complete'); break; }
+  // the end screen changed: older builds say "Let's see where your journey continues", newer ones "Module Complete!" with a rewards panel; mid-journey recaps can also say "Module complete!", so only the rewards panel ends the walk
+  if (/Let's see where your journey continues|YOUR REWARDS/.test(text)) { log('END', 'Module complete screen'); await snap('module-complete'); break; }
 
   // buttons the student can see
   const btns = await page.getByRole('button').evaluateAll(els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map(e => ({ name: (e.getAttribute('aria-label') || e.innerText || '').trim().replace(/\s+/g, ' '), dis: e.disabled }))).catch(() => []);
