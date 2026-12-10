@@ -1,13 +1,14 @@
 # Build the review page, its Markdown copy and the owner's file from cards and sections.
 # Usage: python3 build.py <review-folder> "<page title>"
 # Reads, inside <review-folder>/page/:
-#   cards.py      C = [ {card}, ... ] and, optional, SHORT, THEMES, START, OPEN_QUESTIONS, ORDER (see cards.example.py).
+#   cards.py      C = [ {card}, ... ] and, optional, SHORT, THEMES, START, OPEN_QUESTIONS, ORDER, INTRO, MD_TITLE, SEARCH (see cards.example.py).
 #                 findings.py is read instead when there is no cards.py (reviews built before 2026-12-08).
 #   body.html     the page sections, with these placeholders: %%WRONG%% (sections.html), %%SHORT%%, %%THEMES%%,
 #                 %%START%%, %%OPENQ%%, %%TABLE%% (tags by source), and counts %%N%% %%FLAGS%% %%NEAR%% %%BREACH%% %%RULED%%
 #                 %%CONFIG%% %%NORULE%% %%UNPROVEN%% %%HUMAN%% %%CLAUDE%% %%BOTH%%. Start from body.reviewer.html or the
 #                 example-review body.
 #   sections.html optional: wrong answers, tropes, words, reduced flow (a walk review)
+#   after.html    optional: sections after the cards (e.g. "What this review covers")
 #   owner.json    optional: {"file": "...-review-for-Name.html", "replace": [["from", "to"], ...], "leaks": ["word", ...]}
 # and head.html, tail.html from this folder. Card images and embeds are paths relative to <review-folder> and page/.
 #
@@ -104,8 +105,10 @@ for k, v in {'N': len(C), 'FLAGS': n('sev', 'flag'), 'NEAR': n('sev', 'near'), '
              'START': ''.join(f'<li><b>{E(a)}</b> {E(b)}</li>' for a, b in START) or '<li><i>Written once the review is complete.</i></li>',
              'OPENQ': E(OPENQ)}.items():
     body = body.replace(f'%%{k}%%', str(v))
-out = (open(os.path.join(HERE, 'head.html')).read().replace('%%TITLE%%', E(TITLE)) + body +
-       open(os.path.join(HERE, 'tail.html')).read().replace('%%FILTERS%%', bar).replace('%%CARDS%%', '\n'.join(cards)))
+SEARCH = getattr(M, 'SEARCH', '')  # optional: the page's claude:search description, set right after its <title>
+out = (open(os.path.join(HERE, 'head.html')).read().replace('%%TITLE%%', E(TITLE)).replace('</title>', '</title>\n' + (f'<meta name="claude:search" content="{E(SEARCH)}">' if SEARCH else ''), 1) + body +
+       open(os.path.join(HERE, 'tail.html')).read().replace('%%FILTERS%%', bar).replace('%%CARDS%%', '\n'.join(cards))
+       .replace('%%AFTER%%', open(P('after.html')).read() if os.path.exists(P('after.html')) else ''))
 FIT = ('\n<script>/* each embedded model takes its own height */\ndocument.querySelectorAll(".model iframe").forEach(f=>{const fit=()=>{try{'
        'const h=f.contentDocument.documentElement.scrollHeight;if(h>200)f.style.height=(h+4)+"px"}catch(e){}};f.addEventListener("load",()=>'
        '{fit();setTimeout(fit,600)});addEventListener("resize",fit)});\n</script>') if any(c.get('embed') for c in C) else ''
@@ -119,7 +122,8 @@ print('page', os.path.getsize(P('review.html')) // 1024, 'KB, cards', len(C), 'f
 
 # ---------- the Markdown copy: same cards, same order ----------
 MD = os.path.join(ROOT, os.path.basename(ROOT) + '.md')
-md = [f'# {TITLE}', '', '## The short version', '', SHORT or '_Written once the review is complete._', '']
+INTRO = getattr(M, 'INTRO', [])  # optional: lines under the .md title (the build reviewed, the review doc, the share link)
+md = [f'# {getattr(M, "MD_TITLE", TITLE)}', ''] + ([*INTRO, ''] if INTRO else []) + ['## The short version', '', SHORT or '_Written once the review is complete._', '']
 md += [f'- **{a}** {b}' for a, b in THEMES] + ([''] if THEMES else [])
 md += ['| Tag | Cards |', '|---|---|'] + [f'| {v} | {cnt(lambda c, b=b: b in c["buckets"])} |' for b, v in BK.items()] + ['']
 md += [f'{len(C)} cards: {n("src", "human")} from the reviewer, {n("src", "claude")} from Claude, {n("src", "both")} found by both. A card can carry more than one tag.', '',
